@@ -138,7 +138,7 @@ If you don't use the e-mail option in the SLURM header, you can get this exact s
 
 ___
 
-An example of a job requiring relatively few resources would be mapping short reads to a reference genome using `bwa mem`. Code might look like this, 
+An example of a job requiring relatively few resources would be mapping short reads to a reference genome using `bwa mem` with 4 cores and 5G memory. Code might look like this, 
 
 ```bash
 bwa mem -t 4 reference.fa sample.1.fq sample.2.fq -o sample.sam
