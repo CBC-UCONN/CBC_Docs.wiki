@@ -155,4 +155,13 @@ And the requested resources would look like this:
 #SBATCH --qos=general
 ```
 
+Short read mapping is a low-intensity task because for the most part, each read (or read pair) is handled one at a time. 
+
+___
+
+An example of a job that might require slightly more resources is joint variant calling on a multiple individuals. In particular, memory demands can be highly variable among jobs or genomic regions. The amount of memory required scales with **1.** genetic diversity (mostly for standard haplotype and assembly based callers like `freebayes` and `GATK`) and **2.** the sum of read depth across samples. It scales with genetic diversity because the variant caller needs to simultaneously consider many possible haplotypes, and with read depth because all of the reads overlapping a given position must be held in memory and manipulated simultaneously. 
+
+It is worth starting test runs with variant callers to determine their actual memory demands. 
+
+___
 
