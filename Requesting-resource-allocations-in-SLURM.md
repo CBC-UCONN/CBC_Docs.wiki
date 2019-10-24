@@ -103,6 +103,16 @@ There aren't hard limits on memory usage, so your process may start using more m
 
 `--qos`: Each partition has an associated quality of service. If you submit to the general, amd or xeon partitions you should set `--qos=general`. If you submit to the himem partitions you should set `--qos=himem`. For a listing of partitions and qualities of service see [here](https://bioinformatics.uconn.edu/resources-and-events/tutorials-2/xanadu/#Xanadu_5). 
 
+## For array jobs
+
+When submitting an array job, note that the resources should reflect the needs for a single element of the array, not the entire array. So if the array was specified as:
+
+```bash
+#SBATCH --array=[1-1000]%20
+```
+
+indicating 1000 jobs running 20 at a time, and each job needed 1 processor and 1G memory, you would use `-c 1` and `--mem=1G`, **NOT** `-c 20` and `--mem=20G`. 
+
 ## After the job finishes: did you request the right resources?
 
 After your job finishes running, it's a good idea to check and see if you specified an appropriate resource allocation. There are two ways to get this information. First, if you specify `#SBATCH --mail-user=MY_EMAIL@uconn.edu` in the SLURM header, then the following information will be e-mailed to you:
@@ -123,4 +133,26 @@ Memory Efficiency: 1.45% of 100.00 GB
 Here you can see this user used their CPU allocation in a highly efficient manner, but requested **way** more memory than the job required, using only 1.45% of the requested memory. 
 
 If you don't use the e-mail option in the SLURM header, you can get this exact same report using the command `seff YOUR_JOBID`. 
+
+## A few examples:
+
+___
+
+An example of a job requiring relatively few resources would be mapping short reads to a reference genome using `bwa mem`. Code might look like this, 
+
+```bash
+bwa mem -t 4 reference.fa sample.1.fq sample.2.fq -o sample.sam
+```
+
+And the requested resources would look like this:
+
+```bash
+#SBATCH -n 1
+#SBATCH -N 1
+#SBATCH -c 4
+#SBATCH --mem=5G
+#SBATCH --partition=general
+#SBATCH --qos=general
+```
+
 
