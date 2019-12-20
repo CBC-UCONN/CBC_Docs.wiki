@@ -104,4 +104,8 @@ samblaster | \
 samtools view -S -h -u - | \
 samtools sort -T /scratch/sample - >sample.bam
 
+# ARCHIVING DATA
+
+# when you're done with an analysis and don't need the data to be immediately accessible, but aren't yet ready to remove it from the cluster, you can archive it. You can request an archive directory through our help system. Once data are archived, you can't do much with them as access is very slow. To begin new analyses, they need to be moved back to a working directory. 
+
 ```
