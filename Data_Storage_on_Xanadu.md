@@ -13,7 +13,7 @@
 
 ## I'm running out of space! What should I do?
 
-Many Xanadu users could save space by checking their working directories for the following issues:
+Many Xanadu users will be able to save space by following these guidelines:
 
 - _Compress raw sequence data (fastq and fasta format) using gzip._ Most bioinformatic applications can handle compressed data, and those that are limited by read/write speed will actually run **faster** using compressed data. 
 - _Compress SAM files (reference sequence alignments) into BAM files_. Lots of software writes uncompressed SAM by default, but BAM files can be 5-10x smaller, depending on the type of data. 
