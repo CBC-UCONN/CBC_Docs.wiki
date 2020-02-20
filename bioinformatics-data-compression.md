@@ -99,7 +99,7 @@
 GEN=/UCHC/PublicShare/Variant_Detection_Tutorials/Variant-Detection-Introduction-GATK_all/resources_all/Homo_sapiens_assembly38
 
 # execute the pipe:
-bwa mem -t 4 -R '@RG\tID:son\tSM:sampleID' $GEN sample.1.fq sample.2.fq | \
+bwa mem -t 4 -R '@RG\tID:son\tSM:sampleID' $GEN sample.1.fq.gz sample.2.fq.gz | \
 samblaster | \
 samtools view -S -h -u - | \
 samtools sort -T /scratch/sample - >sample.bam
