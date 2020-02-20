@@ -24,3 +24,20 @@ Many Xanadu users could save space by checking their working directories for the
 
 We are developing a tutorial on [working with compressed data](https://github.com/CBC-UCONN/CBC_Docs/wiki/bioinformatics-data-compression). It is still in rough draft form. 
 
+## How do I even know how much space I'm using anyway?
+
+Use `du`. Go to your home directory and type:
+
+```bash
+du -sh
+```
+
+This will give the size of all data housed in that directory. Type: 
+
+```bash
+du -sh *
+```
+To list storage for each subdirectory. 
+
+
+
