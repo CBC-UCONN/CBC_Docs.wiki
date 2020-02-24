@@ -37,13 +37,15 @@ Many Xanadu users will be able to save space by following these guidelines:
 	bioawk -c fastx '$seq ~ /^TCGAGG/' sequences.fastq.gz
 		# must install bioawk first
 	```
-- _Compress SAM files (reference sequence alignments) into BAM files_. Lots of software writes uncompressed SAM by default, but BAM files can be 5-10x smaller, depending on the type of data. 
+- _Compress SAM files (reference sequence alignments) into BAM files_. Lots of software writes uncompressed SAM by default, but BAM files can be 5-10x smaller, depending on the type of data. For a slightly more advanced approach, try piping some of these steps together as in our [variant calling tutorial](https://github.com/CBC-UCONN/Variant-Calling/blob/master/Part3_pipedalignment.md)
 	```bash
 	# load samtools
 	module load samtools/1.9
 
 	# compress to bam
 	samtools view -S -b sequences.sam > sequences.bam
+	rm sequences.sam
+
 	# index for random access
 	samtools index sequences.bam
 	# outputs companion file: sequences.bam.bai
