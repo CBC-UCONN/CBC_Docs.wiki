@@ -17,7 +17,7 @@ Many Xanadu users will be able to save space by following these guidelines:
 
 ### Keep files compressed. 
 - _Compress raw sequence data (fastq and fasta format) using gzip._ Most bioinformatic applications can handle compressed data, and those that are limited by read/write speed will actually run **faster** using compressed data. Try checking the software you commonly use for options to specify input or output as gzipped files. 
-```bash
+	```bash
 	# to compresss a fastq file:
 	gzip sequences.fastq
 	# result: sequences.fastq.gz
@@ -36,7 +36,7 @@ Many Xanadu users will be able to save space by following these guidelines:
 	# OR: 
 	bioawk -c fastx '$seq ~ /^TCGAGG/' sequences.fastq.gz
 		# must install bioawk first
-```
+	```
 - _Compress SAM files (reference sequence alignments) into BAM files_. Lots of software writes uncompressed SAM by default, but BAM files can be 5-10x smaller, depending on the type of data. 
 	```bash
 	# load samtools
@@ -51,7 +51,7 @@ Many Xanadu users will be able to save space by following these guidelines:
 	# get reads from a genomic region:
 	samtools view sequences.bam chr10:1000-2000
 	```
-	
+
 - _Compress VCF and BED files using bgzip._ Like sequence data, most bioinformatic software can handle compressed versions of common file formats. `bgzip` is essentially `gzip`, with minor modifications that allow files to be indexed for fast random access. 
 - _In fact, **most** plain-text data files (e.g. tab-delimited and csv) can be gzip-compressed._ `R` can read gzipped files just fine. 
 
