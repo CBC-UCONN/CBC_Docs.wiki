@@ -106,7 +106,7 @@ Many Xanadu users will be able to save space by following these guidelines:
 
 
 
-## How do I even know how much space I'm using anyway?
+## How do I know how much space I'm using anyway?
 
 Use `du`. Go to your home directory and type:
 
