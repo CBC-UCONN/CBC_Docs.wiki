@@ -2,7 +2,7 @@
 
 ## What storage is available to me on Xanadu?
 
-- Each user home directory has 2TB of storage. 
+- Each user's home directory is alloted 2TB of storage. 
 - Principal investigators can request a 10TB lab directory
 - Projects using Nanopore data generated in the CGI can be housed in a separate directory. Inquire if you are generating these data. 
 - When you are no longer actively using data, it can be archived. Please request archive space when you are ready. 
@@ -15,12 +15,17 @@
 
 Many Xanadu users will be able to save space by following these guidelines:
 
+### Keep files compressed. 
 - _Compress raw sequence data (fastq and fasta format) using gzip._ Most bioinformatic applications can handle compressed data, and those that are limited by read/write speed will actually run **faster** using compressed data. 
 - _Compress SAM files (reference sequence alignments) into BAM files_. Lots of software writes uncompressed SAM by default, but BAM files can be 5-10x smaller, depending on the type of data. 
 - _Compress VCF and BED files using bgzip._ Like sequence data, most bioinformatic software can handle compressed versions of common file formats. `bgzip` is essentially `gzip`, with minor modifications that allow files to be indexed for fast random access. 
 - _In fact, **most** plain-text data files (e.g. tab-delimited and csv) can be gzip-compressed._ `R` can read gzipped files just fine. 
+
+### Get rid of unneeded files. 
 - _Delete intermediate files from analysis pipelines._ Does your NGS sequence analysis pipeline go something like this? Trim fastqs -> align fastqs -> sort SAM -> mark duplicates in SAM -> add read groups to SAM -> compress to bam -> index? If you do this, you may have generated 5 copies of your entire dataset. Delete all those intermediate files! 
 - _Delete (or don't create) extra copies of data_. If you're doing multiple analyses on a single dataset (e.g. pipeline1 and pipeline2) and each pipeline needs a copy of the data in its own project directory, you don't actually need to copy it. You can use _symbolic links_ (a.k.a. _symlinks_). The unix command `ln -s ~/pipeline1/datadir/ ~/pipeline2/datadir` creates a pointer between the original data directory `~/pipeline1/datadir/` and `~/pipeline2/datadir/`, which now _behaves_ like a copy of the data without actually doubling storage. 
+
+### Remove data from Xanadu
 - _Archive old data_. If you're no longer actively analyzing a dataset, you can request archive space to store it in. Archived data will not count against your storage allocation. 
 - _Delete old data_. If you have published a dataset, uploaded it to the Sequence Read Archive at the NCBI, and have no concrete plans to revisit it in the near future, consider removing it entirely from Xanadu. 
 
