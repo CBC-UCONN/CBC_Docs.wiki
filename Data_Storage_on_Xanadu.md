@@ -75,14 +75,33 @@ Many Xanadu users will be able to save space by following these guidelines:
 	# bcftools can also manipulate compressed, indexed vcf files in many useful ways. 
 	```
 
-- _In fact, **most** plain-text data files (e.g. tab-delimited and csv) can be gzip-compressed._ `R` can read gzipped files just fine. 
+- _In fact, **most** plain-text data files (e.g. tab-delimited and csv) can be gzip-compressed._ `R` can read gzipped files like any other file, with no special options needed. 
 
 ### Delete unneeded files. 
-- _Delete intermediate files from analysis pipelines._ Does your NGS sequence analysis pipeline go something like this? Trim fastqs -> align fastqs -> sort SAM -> mark duplicates in SAM -> add read groups to SAM -> compress to bam -> index? If you do this, you may have generated 5 copies of your entire dataset. Delete all those intermediate files! 
-- _Delete (or don't create) extra copies of data_. If you're doing multiple analyses on a single dataset (e.g. pipeline1 and pipeline2) and each pipeline needs a copy of the data in its own project directory, you don't actually need to copy it. You can use _symbolic links_ (a.k.a. _symlinks_). The unix command `ln -s ~/pipeline1/datadir/ ~/pipeline2/datadir` creates a pointer between the original data directory `~/pipeline1/datadir/` and `~/pipeline2/datadir/`, which now _behaves_ like a copy of the data without actually doubling storage. 
+- _Delete intermediate files from analysis pipelines._ Does your NGS sequence analysis pipeline go something like this? Trim fastqs -> align fastqs -> sort SAM -> mark duplicates in SAM -> add read groups to SAM -> compress to bam -> index? If you do this, you may have generated 5 copies of your entire dataset. Delete all those intermediate files! Or, as above, try writing a pipeline that doesn't write them to disk in the first place. 
+- _Delete (or don't create) extra copies of data_. If you're doing multiple analyses on a single dataset (e.g. pipeline1 and pipeline2) and each pipeline needs a copy of the data in its own project directory, you don't actually need to copy it. You can use _symbolic links_ (a.k.a. _symlinks_). 
+	```bash
+	# the original copy of your data may live here: ~/rawdata/project1/
+	# but you need the data to be here: ~/pipeline1/datadir and here ~/pipeline2/datadir
+	# use ln to create symbolic links:
+	ln -s ~/rawdata/project1 ~/pipeline1/datadir
+	ln -s ~/rawdata/project1 ~/pipeline1/datadir
+	# now each project directory has a symlink pointing back at ~/rawdata/project1/
+	# the original data are represented 3 times in your directory structure, but there is only a single copy. 
+	```
+
 
 ### Remove old data from Xanadu
-- _Archive old data_. If you're no longer actively analyzing a dataset, you can request archive space to store it in. Archived data will not count against your storage allocation. 
+- _Archive old data_. If you're no longer actively analyzing a dataset, you can request archive space to store it in. Archived data will not count against your storage allocation. It's best to compress the entire project into a single tarball before archiving it. The archive storage doesn't handle complex file directories well. 
+	```bash
+	# to archive and compress a project:
+	tar -czvf oldproject.tar.gz ~/old_project_directory
+		# c creates; z compresses; v is 'verbose'; f specifies tarball name. 
+
+	# to extract it:
+	tar -xvf archive.tar.gz
+		# x extracts
+	```
 - _Delete old data_. If you have published a dataset, uploaded it to the Sequence Read Archive at the NCBI, and have no concrete plans to revisit it in the near future, consider removing it entirely from Xanadu. 
 
 We are developing a tutorial on [working with compressed data](https://github.com/CBC-UCONN/CBC_Docs/wiki/bioinformatics-data-compression). It is still in rough draft form. 
