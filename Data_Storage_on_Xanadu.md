@@ -87,12 +87,12 @@ Many Xanadu users will be able to save space by following these guidelines:
 	ln -s ~/rawdata/project1 ~/pipeline1/datadir
 	ln -s ~/rawdata/project1 ~/pipeline1/datadir
 	# now each project directory has a symlink pointing back at ~/rawdata/project1/
-	# the original data are represented 3 times in your directory structure, but there is only a single copy. 
+	# the original data are represented 3 times in your directory structure, but there is only a single copy using disk space. 
 	```
 
 
 ### Remove old data from Xanadu
-- _Archive old data_. If you're no longer actively analyzing a dataset, you can request archive space to store it in. Archived data will not count against your storage allocation. It's best to compress the entire project into a single tarball before archiving it. The archive storage doesn't handle complex file directories well. 
+- _Archive old data_. If you're no longer actively analyzing a dataset, you can request archive space to store it in. Archived data will not count against your storage allocation. You should only do this if you have no plans to retrieve the data in the near future. It's best to compress the entire project into a single tarball before archiving it as the archive storage doesn't handle complex file directories well. 
 	```bash
 	# to archive and compress a project:
 	tar -czvf oldproject.tar.gz ~/old_project_directory
@@ -104,7 +104,7 @@ Many Xanadu users will be able to save space by following these guidelines:
 	```
 - _Delete old data_. If you have published a dataset, uploaded it to the Sequence Read Archive at the NCBI, and have no concrete plans to revisit it in the near future, consider removing it entirely from Xanadu. 
 
-We are developing a tutorial on [working with compressed data](https://github.com/CBC-UCONN/CBC_Docs/wiki/bioinformatics-data-compression). It is still in rough draft form. 
+
 
 ## How do I even know how much space I'm using anyway?
 
