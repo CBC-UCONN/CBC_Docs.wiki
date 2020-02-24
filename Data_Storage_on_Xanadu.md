@@ -22,10 +22,20 @@ Many Xanadu users will be able to save space by following these guidelines:
 	gzip sequences.fastq
 	# result: sequences.fastq.gz
 
-	# view the first four records:
-	zcat sequences.fastq.gz | head -n 16
-	# or:
-	less sequences.fastq.gz
+	# decompress: 
+	gzip -d sequences.fastq.gz
+	# result: sequences.fastq
+
+	# look at the first 10 lines:
+	zcat sequences.fastq.gz | head
+
+	# using grep, print all lines using starting with SbfI cut site:
+	zgrep "^TCGAGG" sequences.fastq.gz
+	# OR:
+	zcat sequences.fastq.gz | grep "^TCGAGG"
+	# OR: 
+	bioawk -c fastx '$seq ~ /^TCGAGG/' sequences.fastq.gz
+		# must install bioawk first
 ```
 - _Compress SAM files (reference sequence alignments) into BAM files_. Lots of software writes uncompressed SAM by default, but BAM files can be 5-10x smaller, depending on the type of data. 
 - _Compress VCF and BED files using bgzip._ Like sequence data, most bioinformatic software can handle compressed versions of common file formats. `bgzip` is essentially `gzip`, with minor modifications that allow files to be indexed for fast random access. 
