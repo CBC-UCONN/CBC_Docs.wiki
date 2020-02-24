@@ -37,7 +37,7 @@ Many Xanadu users will be able to save space by following these guidelines:
 	bioawk -c fastx '$seq ~ /^TCGAGG/' sequences.fastq.gz
 		# must install bioawk first
 	```
-- _Compress SAM files (reference sequence alignments) into BAM files_. Lots of software writes uncompressed SAM by default, but BAM files can be 5-10x smaller, depending on the type of data. For a slightly more advanced approach, try piping some of these steps together as in our [variant calling tutorial](https://github.com/CBC-UCONN/Variant-Calling/blob/master/Part3_pipedalignment.md)
+- _Compress SAM files (reference sequence alignments) into BAM files_. Lots of software writes uncompressed SAM by default, but BAM files can be 5-10x smaller, depending on the type of data. For a slightly more advanced approach, try piping some of these steps together as in our [variant calling tutorial](https://github.com/CBC-UCONN/Variant-Calling/blob/master/Part3_pipedalignment.md). 
 	```bash
 	# load samtools
 	module load samtools/1.9
@@ -54,7 +54,27 @@ Many Xanadu users will be able to save space by following these guidelines:
 	samtools view sequences.bam chr10:1000-2000
 	```
 
-- _Compress VCF and BED files using bgzip._ Like sequence data, most bioinformatic software can handle compressed versions of common file formats. `bgzip` is essentially `gzip`, with minor modifications that allow files to be indexed for fast random access. 
+- _Compress VCF, BED files using bgzip and index them using tabix._ Like sequence data, most bioinformatic software can handle compressed versions of common file formats. `bgzip` is essentially `gzip`, with minor modifications that allow files to be indexed by `tabix` for fast random access. And actually, **any** tabular data with genomic coordinates (sorted by coordinate order!) can be compressed and indexed by `bgzip`/`tabix`. 
+	```bash
+	# load htslib
+	module load htslib/1.9
+
+	# compress variants using bgzip
+	bgzip variants.vcf
+	# output: variants.vcf.gz
+
+	# use zcat, zgrep, less as above, it's still just a gzipped file
+	zcat variants.vcf.gz | head
+
+	# use tabix to index
+	tabix -p vcf variants.vcf.gz
+	# outputs a companion index file: variants.vcf.gz.tbi
+
+	# retrieve a genomic region:
+	tabix variants.vcf.gz chr10:1000-2000
+	# bcftools can also manipulate compressed, indexed vcf files in many useful ways. 
+	```
+
 - _In fact, **most** plain-text data files (e.g. tab-delimited and csv) can be gzip-compressed._ `R` can read gzipped files just fine. 
 
 ### Delete unneeded files. 
