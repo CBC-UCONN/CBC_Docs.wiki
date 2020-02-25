@@ -103,11 +103,12 @@ Many Xanadu users will be able to save space by following these guidelines:
 		# x extracts
 	```
 If the project directory is large in size then you can take advantage of multithreading option in `pigz`.  Applying pigz on the above example.
+
 	```bash
 	# to archive and compress a project:
         tar cf - ~/old_project_directory | pigz -9 -p 4 > oldproject.tar.gz
 		#tar flags: c creates; f specifies tarball name.
-                #pigz flags: -9 : Opting better compression, -p 4 : Requesting 4 cores for compression
+                #pigz flags: -9 : Opting for better compression, -p 4 : Requesting 4 cores for compression
 
 	# pigz does not support multithreading decompression so to extract it:
 	tar -xvf archive.tar.gz
