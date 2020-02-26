@@ -3,7 +3,7 @@
 ## What storage is available to me on Xanadu?
 
 - Each user's home directory is allotted 2TB of storage. 
-- Principal investigators may request a lab directory
+- Principal investigators may request a lab directory with additional storage. 
 - Projects using Nanopore data generated in the CGI can be housed in a separate directory. Inquire if you are generating these data. 
 - When you are no longer actively using data, it can be archived. Please request archive space when you are ready. 
 
