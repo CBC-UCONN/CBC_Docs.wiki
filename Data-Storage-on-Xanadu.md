@@ -3,9 +3,9 @@
 1.    [ What storage is available to me on Xanadu? ](#What-storage-is-available-to-me-on-Xanadu)
 2.    [ How do I transfer data to and from Xanadu? ](#How-do-I-transfer-data-to-and-from-Xanadu)
 3.    [ I'm running out of space! What should I do? ](#Im-running-out-of-space-What-should-I-do)
-    - [Keep files compressed.](#Keep-files-compressed)
-    - [Delete unneeded files.](#Delete-unneeded-files)
-    - [Remove old data from Xanadu.](#Remove-old-data-from-Xanadu)
+       - [Keep files compressed.](#Keep-files-compressed)
+       - [Delete unneeded files.](#Delete-unneeded-files)
+       - [Remove old data from Xanadu.](#Remove-old-data-from-Xanadu)
 4.    [ How do I know how much space I'm using anyway? ](#How-do-I-know-how-much-space-Im-using-anyway)
 
 
