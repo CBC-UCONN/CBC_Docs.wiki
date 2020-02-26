@@ -105,9 +105,9 @@ Many Xanadu users will be able to save space by following these guidelines:
 	tar -xvf archive.tar.gz
 		# x extracts
 	```
-	If the project directory is large in size then you can take advantage of multithreading option in `pigz`.  Applying pigz on the above example.
+If the project directory is large in size then you can take advantage of multithreading option in `pigz`.  Applying pigz on the above example.
 
-	```bash
+```bash
 	# to archive and compress a project:
         tar cf - ~/old_project_directory | pigz -9 -p 4 > oldproject.tar.gz
 		#tar flags: c creates; f specifies tarball name.
@@ -116,7 +116,7 @@ Many Xanadu users will be able to save space by following these guidelines:
 	# pigz does not support multithreading decompression so to extract it:
 	tar -xvf archive.tar.gz
 		# x extracts
-	```
+```
 - _Delete old data_. If you have published a dataset, uploaded it to the Sequence Read Archive at the NCBI, and have no concrete plans to revisit it in the near future, consider removing it entirely from Xanadu. 
 
 
