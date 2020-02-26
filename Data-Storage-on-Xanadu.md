@@ -3,6 +3,9 @@
 1.    [ What storage is available to me on Xanadu? ](#What-storage-is-available-to-me-on-Xanadu)
 2.    [ How do I transfer data to and from Xanadu? ](#How-do-I-transfer-data-to-and-from-Xanadu)
 3.    [ I'm running out of space! What should I do? ](#Im-running-out-of-space-What-should-I-do)
+	- [Keep files compressed.](#Keep-files-compressed)
+	- [Delete unneeded files.](#Delete-unneeded-files)
+	- [Remove old data from Xanadu.](#Remove-old-data-from-Xanadu)
 4.    [ How do I know how much space I'm using anyway? ](#How-do-I-know-how-much-space-Im-using-anyway)
 
 
@@ -101,7 +104,7 @@ Many Xanadu users will be able to save space by following these guidelines:
 	```
 
 
-### Remove old data from Xanadu
+### Remove old data from Xanadu.
 - _Archive old data_. If you're no longer actively analyzing a dataset, you can request archive space to store it in. Archived data will not count against your storage allocation. You should only do this if you have no plans to retrieve the data in the near future. It's best to compress the entire project into a single tarball before archiving it as the archive storage doesn't handle complex file directories well. 
 	```bash
 	# to archive and compress a project:
