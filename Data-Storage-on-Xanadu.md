@@ -98,7 +98,7 @@ Many Xanadu users will be able to save space by following these guidelines:
 	# but you need the data to be here: ~/pipeline1/datadir and here ~/pipeline2/datadir
 	# use ln to create symbolic links:
 	ln -s ~/rawdata/project1 ~/pipeline1/datadir
-	ln -s ~/rawdata/project1 ~/pipeline1/datadir
+	ln -s ~/rawdata/project1 ~/pipeline2/datadir
 	# now each project directory has a symlink pointing back at ~/rawdata/project1/
 	# the original data are represented 3 times in your directory structure, but there is only a single copy using disk space. 
 	```
