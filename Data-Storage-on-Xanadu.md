@@ -1,5 +1,11 @@
 # Data management guidelines for the Xanadu cluster
 
+1.    [ What storage is available to me on Xanadu? ](#What-storage-is-available-to-me-on-Xanadu?)
+2.    [ How do I transfer data to and from Xanadu? ](#How-do-I-transfer-data-to-and-from-Xanadu?)
+3.    [ I'm running out of space! What should I do? ](#I'm-running-out-of-space!-What-should-I-do?)
+4.    [ How do I know how much space I'm using anyway? ](How-do-I-know-how-much-space-I'm-using-anyway?)
+
+
 ## What storage is available to me on Xanadu?
 
 - Each user's home directory is allotted 2TB of storage. 
