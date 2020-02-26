@@ -3,7 +3,7 @@
 1.    [ What storage is available to me on Xanadu? ](#What-storage-is-available-to-me-on-Xanadu)
 2.    [ How do I transfer data to and from Xanadu? ](#How-do-I-transfer-data-to-and-from-Xanadu)
 3.    [ I'm running out of space! What should I do? ](#Im-running-out-of-space-What-should-I-do)
-4.    [ How do I know how much space I'm using anyway? ](#How-do-I-know-how-much-space-I'm-using-anyway)
+4.    [ How do I know how much space I'm using anyway? ](#How-do-I-know-how-much-space-Im-using-anyway)
 
 
 ## What storage is available to me on Xanadu?
