@@ -29,6 +29,9 @@ Many Xanadu users will be able to save space by following these guidelines:
 	# look at the first 10 lines:
 	zcat sequences.fastq.gz | head
 
+	# look at the last 10 lines:
+	zcat sequences.fastq.gz | tail
+
 	# using grep, print all lines using starting with SbfI cut site:
 	zgrep "^TCGAGG" sequences.fastq.gz
 	# OR:
