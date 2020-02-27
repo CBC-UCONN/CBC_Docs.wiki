@@ -113,7 +113,7 @@ Many Xanadu users will be able to save space by following these guidelines:
 		# c creates; z compresses; v is 'verbose'; f specifies tarball name. 
 
 	# to extract it:
-	tar -xvf archive.tar.gz
+	tar -xvf oldproject.tar.gz
 		# x extracts
 	```
 	If the project directory is large in size then you can take advantage of multithreading option in `pigz`.  Applying pigz on the above example.
@@ -125,18 +125,18 @@ Many Xanadu users will be able to save space by following these guidelines:
                 #pigz flags: -9 : Opting for better compression, -p 4 : Requesting 4 cores for compression
 
 	# pigz does not support multithreading decompression so to extract it:
-	tar -xvf archive.tar.gz
+	tar -xvf oldproject.tar.gz
 		# x extracts
 	```
 
-	Once you've created `archive.tar.gz` you can transfer it to an archival filesystem and remove it from your home or lab directory. There are two archival directories (similar to the home and lab directories): `/linuxshare/users` and `/linuxshare/projects`. Once you have been granted a space there, you should use `rsync` to copy the data. `rsync` is a robust way of transferring data that can be restarted if it is interrupted and checks the integrity of a file after transfer, making it superior to `cp` and `mv`(which you should _never_ use to move data to archive space). 
+	Once you've created `oldproject.tar.gz` you can transfer it to an archival filesystem and remove it from your home or lab directory. There are two archival directories (similar to the home and lab directories): `/linuxshare/users` and `/linuxshare/projects`. Once you have been granted a space there, you should use `rsync` to copy the data. `rsync` is a robust way of transferring data that can be restarted if it is interrupted and checks the integrity of a file after transfer, making it superior to `cp` and `mv`(which you should _never_ use to move data to archive space). 
 
 	```bash
 	# to copy the data:
-	rsync -avzh --inplace --progress --stats /home/CAM/nreid/fundulus.tar.gz /linuxshare/users/nreid/
-	# this will copy fundulus.tar.gz to the nreid archive space
+	rsync -avzh --inplace --progress --stats /home/CAM/nreid/oldproject.tar.gz /linuxshare/users/nreid/
+	# this will copy oldproject.tar.gz to the nreid archive space
 	# after transferring to archive, you can remove the tarball from you working directory
-	rm /home/CAM/nreid/fundulus.tar.gz
+	rm /home/CAM/nreid/oldproject.tar.gz
 	```
 
 - _Delete old data_. If you have published a dataset, uploaded it to the Sequence Read Archive at the NCBI, and have no concrete plans to revisit it in the near future, consider removing it entirely from Xanadu. 
