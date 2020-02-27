@@ -133,10 +133,10 @@ Many Xanadu users will be able to save space by following these guidelines:
 
 	```bash
 	# to copy the data:
-	rsync -avzh --inplace --progress --stats /labs/Wegrzyn/EAB.tar.gz /linuxshare/projects/Wegrzyn/
-	# this will copy EAB.tar.gz to the Wegrzyn archive space
+	rsync -avzh --inplace --progress --stats /home/CAM/nreid/fundulus.tar.gz /linuxshare/users/nreid/
+	# this will copy fundulus.tar.gz to the nreid archive space
 	# after transferring to archive, you can remove the tarball from you working directory
-	rm /labs/Wegrzyn/EAB.tar.gz
+	rm /home/CAM/nreid/fundulus.tar.gz
 	```
 
 - _Delete old data_. If you have published a dataset, uploaded it to the Sequence Read Archive at the NCBI, and have no concrete plans to revisit it in the near future, consider removing it entirely from Xanadu. 
