@@ -133,9 +133,7 @@ Many Xanadu users will be able to save space by following these guidelines:
 
 	```bash
 	# to copy the data:
-	rsync -avzh --inplace --progress --stats \
-	/labs/Wegrzyn/EAB.tar.gz \
-	/linuxshare/projects/Wegrzyn/
+	rsync -avzh --inplace --progress --stats /labs/Wegrzyn/EAB.tar.gz /linuxshare/projects/Wegrzyn/
 	# this will copy EAB.tar.gz to the Wegrzyn archive space
 	# after transferring to archive, you can remove the tarball from you working directory
 	rm /labs/Wegrzyn/EAB.tar.gz
