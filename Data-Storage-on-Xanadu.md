@@ -15,6 +15,7 @@
 - Principal investigators may request a lab directory with additional storage. 
 - Projects using Nanopore data generated in the CGI can be housed in a separate directory. Inquire if you are generating these data. 
 - When you are no longer actively using data, it can be archived. Please request archive space when you are ready. 
+- There is also space dedicated to shared resources. The CBC maintains local copies of many databases, such as NCBI's nr database, as well as many reference genomes, their annotations and aligner indexes (see a list [here](https://bioinformatics.uconn.edu/databases/)) and you can request new ones. 
 
 ## How do I transfer data to and from Xanadu?
 
@@ -105,9 +106,9 @@ Many Xanadu users will be able to save space by following these guidelines:
 
 
 ### Remove old data from Xanadu.
-- _Archive old data_. If you're no longer actively analyzing a dataset, you can request archive space to store it in. Archived data will not count against your storage allocation. You should only do this if you have no plans to retrieve the data in the near future. It's best to compress the entire project into a single tarball before archiving it as the archive storage doesn't handle complex file directories well. 
+- _Archive old data_. If you're no longer actively analyzing a dataset, you can request archive space to store it in. Archived data will not count against your storage allocation. You should only do this if you have no plans to use the data in the near future, as archive space has slow read and write speeds and is unsuitable to use for data analysis. It's best to compress the entire project into a single tarball before archiving it as the archive storage doesn't handle complex file directories well. 
 	```bash
-	# to archive and compress a project:
+	# to create a tarball and compress a project:
 	tar -czvf oldproject.tar.gz ~/old_project_directory
 		# c creates; z compresses; v is 'verbose'; f specifies tarball name. 
 
@@ -118,7 +119,7 @@ Many Xanadu users will be able to save space by following these guidelines:
 	If the project directory is large in size then you can take advantage of multithreading option in `pigz`.  Applying pigz on the above example.
 
 	```bash
-	# to archive and compress a project:
+	# to create a tarball and compress a project:
         tar cf - ~/old_project_directory | pigz -9 -p 4 > oldproject.tar.gz
 		#tar flags: c creates; f specifies tarball name.
                 #pigz flags: -9 : Opting for better compression, -p 4 : Requesting 4 cores for compression
@@ -127,6 +128,19 @@ Many Xanadu users will be able to save space by following these guidelines:
 	tar -xvf archive.tar.gz
 		# x extracts
 	```
+
+	Once you've created `archive.tar.gz` you can transfer it to an archival filesystem and remove it from your home or lab directory. There are two archival directories (similar to the home and lab directories): `/linuxshare/users` and `/linuxshare/projects`. Once you have been granted a space there, you should use `rsync` to copy the data. `rsync` is a robust way of transferring data that can be restarted if it is interrupted and checks the integrity of a file after transfer, making it superior to `cp` and `mv`(which you should _never_ use to move data to archive space). 
+
+	```bash
+	# to copy the data:
+	rsync -avzh --inplace --progress --stats \
+	/labs/Wegrzyn/EAB.tar.gz \
+	/linuxshare/projects/Wegrzyn/
+	# this will copy EAB.tar.gz to the Wegrzyn archive space
+	# after transferring to archive, you can remove the tarball from you working directory
+	rm /labs/Wegrzyn/EAB.tar.gz
+	```
+
 - _Delete old data_. If you have published a dataset, uploaded it to the Sequence Read Archive at the NCBI, and have no concrete plans to revisit it in the near future, consider removing it entirely from Xanadu. 
 
 
