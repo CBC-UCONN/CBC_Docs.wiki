@@ -163,5 +163,34 @@ An example of a job that might require slightly more resources is joint variant 
 
 It is worth starting test runs with variant callers to determine their actual memory demands. 
 
+Recent versions of `GATK` run dramatically faster on our xeon parition, so be sure to specify that. 
+
 ___
+
+For mapping RNA-seq data to a reference genome `HISAT2` is our most commonly used application. `HISAT2` runs 2-5x as fast on xeon processors, so select the xeon partition. A recent analysis with 30 million Illumina read pairs per sample ran well with 8 CPU cores and 30G of memory. In the `HISAT2` command, set `-p 8`, and the the SLURM header looks like this:
+
+```bash
+#SBATCH -n 1
+#SBATCH -N 1
+#SBATCH -c 8
+#SBATCH --mem=30G
+#SBATCH --partition=xeon
+#SBATCH --qos=general
+```
+
+Note that even though `--partition=xeon`, we still set `--qos=general`. 
+___
+
+We often use `Trinity` to create _de novo_ transcriptomes from RNA-seq data. `Trinity` has high memory requirements, so you must specify the himem partition. It can also use many cores at once (16 is a good number). A typical header would have these options set:
+
+```bash
+#SBATCH -n 1
+#SBATCH -N 1
+#SBATCH -c 16
+#SBATCH --mem=150G
+#SBATCH --partition=himem
+#SBATCH --qos=himem
+```
+
+Note that here both `qos` and `partition` are set to "himem". 
 
