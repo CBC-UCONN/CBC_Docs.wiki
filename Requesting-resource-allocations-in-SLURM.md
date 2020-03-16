@@ -9,7 +9,7 @@ Why should you care? Why not just copy the same SLURM header from script to scri
 Xanadu is a community resource. X users submit Y jobs per month. There can sometimes be a significant wait for jobs to begin running. Submitting jobs with inaccurate resource requests can tie things up unnecessarily and cause problems with job scheduling, wait times and time to completion.
 
 - When you run a job and request too many resources:
-	- When the cluster is busy, wait times are unnecessarily extended for everyone. If you only need 1 CPU but request 30, 29 CPUs will sit idly. 
+	- When the cluster is busy, wait times are unnecessarily extended for everyone. If you only need 1 CPU but request 30, 29 CPUs will sit idle while your job runs. 
 	- You personally will wait longer for your job to run. To fairly allocate resources among users, job priority is lowered for jobs from users consuming many resources. 
 - When you run a job and request too few resources: 
 	- Your job may grind nearly to a halt and take a very long time to complete. 
@@ -111,7 +111,7 @@ When submitting an array job, note that the resources should reflect the needs f
 #SBATCH --array=[1-1000]%20
 ```
 
-indicating 1000 jobs running 20 at a time, and each job needed 1 processor and 1G memory, you would use `-c 1` and `--mem=1G`, **NOT** `-c 20` and `--mem=20G`. 
+indicating 1000 tasks running 20 at a time, and each task needed 1 processor and 1G memory, you would use `-c 1` and `--mem=1G`, **NOT** `-c 20` and `--mem=20G`. 
 
 ## After the job finishes: did you request the right resources?
 
