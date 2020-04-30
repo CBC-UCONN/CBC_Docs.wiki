@@ -158,5 +158,5 @@ du -sh *
 ```
 To list storage for each subdirectory. 
 
-
+For lab directories check [this site](http://usage.cam.uchc.edu/), which is updated daily. 
 
