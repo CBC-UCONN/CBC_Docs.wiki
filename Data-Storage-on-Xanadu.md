@@ -220,7 +220,7 @@ The `l` in permission field `lrwxrwxrwx` shows that these are **symlinks**, also
 
 You can use these symlinks in your analysis as regular files.
 
-#### How to delete symlinks?
+### How to delete symlinks?
 This can be tricky, so if you can manage without deleting them then do not delete them. If you have to delete symlinks then do not use `TAB autocompletion` for specifying the link name. If you do use `TAB autocompletion`, remember to then take the backslash off and the rm command will remove your symbolic link. The `symlink` that is being deleted should not have `/` at the end. example deletion od symlink `link`
 
 #### WRONG method
