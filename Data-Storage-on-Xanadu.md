@@ -221,7 +221,7 @@ The `l` in permission field `lrwxrwxrwx` shows that these are **symlinks**, also
 You can use these symlinks in your analysis as regular files.
 
 ### How to delete symlinks?
-You can remove symlinks like any other file with`rm`. **However** there is one tricky area to be aware of. If you have created a symlink to a directory instead of a file, it's easy to accidentally the contents of that directory. 
+You can remove symlinks like any other file with `rm`. **However** there is one tricky area to be aware of. If you have created a symlink to a directory instead of a file, it's easy to accidentally the contents of that directory. 
 
 For example, consider the directory `files` that you create a symlink to:
 
