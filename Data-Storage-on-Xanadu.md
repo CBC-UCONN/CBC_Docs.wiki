@@ -168,7 +168,7 @@ For lab directories check [this site](http://usage.cam.uchc.edu/), which is upda
 
 Symlinks help to avoid duplication of data while analyzing your data through multiple pipelines or software, particularly in cases when users would like to have data files in the analyzing directory (could be for convenience or due to demand of a particular application). Copying data sometimes can be a time-consuming process if the size is >5GB in size.  This does not implicate that copying of files <5GB is OK, ideally users should avoid copying data as much as possible.
 
-The example below demonstrates how to create symlinks for multiple files located in the **source data directory**. In the example, symlinks will be created in the **analysis directory**.
+The example below demonstrates how to create symlinks of multiple files located in the **source data directory**. In the example, symlinks will be created in the **analysis directory**.
 
 Let's examine the contents of the source directory `/labs/CBC/day1/array/fastqData`
 
