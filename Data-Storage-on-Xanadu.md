@@ -6,6 +6,7 @@
        - [Keep files compressed.](#Keep-files-compressed)
        - [Delete unneeded files.](#Delete-unneeded-files)
        - [Remove old data from Xanadu.](#Remove-old-data-from-Xanadu)
+       - [Create symbolic links instead of duplicating files](#Create-symbolic-links-instead-of-duplicating-files)
 4.    [ How do I know how much space I'm using anyway? ](#How-do-I-know-how-much-space-Im-using-anyway)
 
 
@@ -141,26 +142,7 @@ Many Xanadu users will be able to save space by following these guidelines:
 
 - _Delete old data_. If you have published a dataset, uploaded it to the Sequence Read Archive at the NCBI, and have no concrete plans to revisit it in the near future, consider removing it entirely from Xanadu. 
 
-
-
-## How do I know how much space I'm using anyway?
-
-Use `du`. Go to your home directory and type:
-
-```bash
-du -sh
-```
-
-This will give the size of all data housed in that directory. Type: 
-
-```bash
-du -sh *
-```
-To list storage for each subdirectory. 
-
-For lab directories check [this site](http://usage.cam.uchc.edu/), which is updated daily. 
-
-## Creating symbolic links. 
+### Create symbolic links instead of duplicating files. 
 
 #### What are symbolic links?
 
@@ -234,4 +216,23 @@ lrwxrwxrwx 1 vsingh wegrzynlab 48 Sep 15 11:42 sample46.fastq.gz -> /labs/CBC/da
 The `l` in permission field `lrwxrwxrwx` shows that these are **symlinks**, also demonstrated by the last field `sample46.fastq.gz -> /labs/CBC/day1/array/fastqData/sample46.fastq.gz` displaying where the source file is located for each symlink.
 
 You can use these symlinks in your analysis as regular files.
+
+## How do I know how much space I'm using anyway?
+
+Use `du`. Go to your home directory and type:
+
+```bash
+du -sh
+```
+
+This will give the size of all data housed in that directory. Type: 
+
+```bash
+du -sh *
+```
+To list storage for each subdirectory. 
+
+For lab directories check [this site](http://usage.cam.uchc.edu/), which is updated daily. 
+
+
 
