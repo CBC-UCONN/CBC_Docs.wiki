@@ -245,9 +245,10 @@ which we usually use to remove directories, the symlink will not be deleted, but
 
 So, to sum up, when deleting symlinks to directories:
 
-#### WRONG method
+#### WRONG methods
 ```bash
 rm linkdir/
+rm -r linkdir/
 ```
 #### CORRECT method
 ```bash
