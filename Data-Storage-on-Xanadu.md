@@ -173,37 +173,62 @@ The example below demonstrates how to create symlinks for multiple files located
 Lets examine the contents ofthe source directory `/labs/CBC/day1/array/fastqData`
 
 ```bash
-      #list contents of source directory
+#list contents of source directory
 ls -l /labs/CBC/day1/array/fastqData/
 
--rwxrwxr-x 1 vsingh wegrzynlab 25362757 Jan  6  2021 sample01.fastq
--rwxrwxr-x 1 vsingh wegrzynlab 25330891 Jan  6  2021 sample02.fastq
--rwxrwxr-x 1 vsingh wegrzynlab 25354638 Jan  6  2021 sample03.fastq
+-rwxrwxr-x 1 vsingh wegrzynlab 25362757 Jan  6  2021 sample01.fastq.gz
+-rwxrwxr-x 1 vsingh wegrzynlab 25330891 Jan  6  2021 sample02.fastq.gz
+-rwxrwxr-x 1 vsingh wegrzynlab 25354638 Jan  6  2021 sample03.fastq.gz
 ...
--rwxrwxr-x 1 vsingh wegrzynlab 25348974 Jan  6  2021 sample45.fastq
--rwxrwxr-x 1 vsingh wegrzynlab  1722422 Jan  6  2021 sample46.fastq
-    # it has 47 files, I have truncated the output
+-rwxrwxr-x 1 vsingh wegrzynlab 25348974 Jan  6  2021 sample45.fastq.gz
+-rwxrwxr-x 1 vsingh wegrzynlab  1722422 Jan  6  2021 sample46.fastq.gz
+# There are 47 fastq files,This is a truncated display
     
-    # change permission of your source files from -rwxrwxr-x to -r-xr-xr-x
-chmod 555 /labs/CBC/day1/array/fastqData/*.fastq
+# change permission of your source files from -rwxrwxr-x to -r-xr-xr-x
+chmod 555 /labs/CBC/day1/array/fastqData/*.fastq.gz
 
-    # Lets check the permission of files 
+# Lets check the files if desired permission is set.
 ls -l /labs/CBC/day1/array/fastqData
 
--r-xr-xr-x 1 vsingh wegrzynlab 25328825 Jan  6  2021 sample00.fastq
--r-xr-xr-x 1 vsingh wegrzynlab 25362757 Jan  6  2021 sample01.fastq
--r-xr-xr-x 1 vsingh wegrzynlab 25330891 Jan  6  2021 sample02.fastq
--r-xr-xr-x 1 vsingh wegrzynlab 25354638 Jan  6  2021 sample03.fastq
+-r-xr-xr-x 1 vsingh wegrzynlab 25328825 Jan  6  2021 sample00.fastq.gz
+-r-xr-xr-x 1 vsingh wegrzynlab 25362757 Jan  6  2021 sample01.fastq.gz
+-r-xr-xr-x 1 vsingh wegrzynlab 25330891 Jan  6  2021 sample02.fastq.gz
 ...
--r-xr-xr-x 1 vsingh wegrzynlab 25341523 Jan  6  2021 sample44.fastq
--r-xr-xr-x 1 vsingh wegrzynlab 25348974 Jan  6  2021 sample45.fastq
--r-xr-xr-x 1 vsingh wegrzynlab  1722422 Jan  6  2021 sample46.fastq
+-r-xr-xr-x 1 vsingh wegrzynlab 25348974 Jan  6  2021 sample45.fastq.gz
+-r-xr-xr-x 1 vsingh wegrzynlab  1722422 Jan  6  2021 sample46.fastq.gz
+```
 
+The change in permission to `-r-xr-xr-x` is strongly recommended as it will prevent the accidental deletion of the files.
 
+The destination directory is `/labs/CBC/analysis/rawdata/`.  
 
+Lets create symlinks
 
+```bash
 
+ANALYSIS_DIRECTORY="/labs/CBC/analysis/rawdata/"
+
+# Create variable FILELIST that hold the name of all input fastq.gz files with their path
+FILELIST=$(ls -1 -d /labs/CBC/day1/array/fastqData/*.fastq.gz)
+
+# Loop that iterate through all the input fastq.gz  and create their symlink
+for EACH in ${FILELIST}
+do
+    LINKNAME=$( echo ${EACH} | awk -F/ '{print $NF}')
+    ln -s ${EACH} ${ANALYSIS_DIRECTORY}/${LINKNAME}
+done
 
 ```
 
+Now lets check if symlinks are created
 
+```bash
+ls -l /labs/CBC/analysis/rawdata/
+lrwxrwxrwx 1 vsingh wegrzynlab 48 Sep 15 11:42 sample00.fastq.gz -> /labs/CBC/day1/array/fastqData/sample00.fastq.gz
+lrwxrwxrwx 1 vsingh wegrzynlab 48 Sep 15 11:42 sample01.fastq.gz -> /labs/CBC/day1/array/fastqData/sample01.fastq.gz
+lrwxrwxrwx 1 vsingh wegrzynlab 48 Sep 15 11:42 sample02.fastq.gz -> /labs/CBC/day1/array/fastqData/sample02.fastq.gz
+...
+lrwxrwxrwx 1 vsingh wegrzynlab 48 Sep 15 11:42 sample45.fastq.gz -> /labs/CBC/day1/array/fastqData/sample45.fastq.gz
+lrwxrwxrwx 1 vsingh wegrzynlab 48 Sep 15 11:42 sample46.fastq.gz -> /labs/CBC/day1/array/fastqData/sample46.fastq.gz
+```
+the `l` in permission field `lrwxrwxrwx` shows that these are links which are also demonstrated by the last field `sample46.fastq.gz -> /labs/CBC/day1/array/fastqData/sample46.fastq.gz` displaying where the source file is located or where the link is pointing to.
