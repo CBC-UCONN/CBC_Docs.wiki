@@ -221,7 +221,29 @@ The `l` in permission field `lrwxrwxrwx` shows that these are **symlinks**, also
 You can use these symlinks in your analysis as regular files.
 
 ### How to delete symlinks?
-This can be tricky, so if you can manage without deleting them then do not delete them. If you have to delete symlinks then do not use `TAB autocompletion` for specifying the link name. If you do use `TAB autocompletion`, remember to then take the backslash off and the rm command will remove your symbolic link. The `symlink` that is being deleted should not have `/` at the end. example deletion of symlink `link`
+You can remove symlinks like any other file with`rm`. **However** there is one tricky area to be aware of. If you have created a symlink to a directory instead of a file, it's easy to accidentally the contents of that directory. 
+
+For example, consider the directory `files` that you create a symlink to:
+
+```
+ln -s files/ linkdir
+```
+
+If later you wish to remove `linkdir`, you must type:
+
+`rm linkdir`
+
+to remove the symlink. If instead you type:
+
+`rm linkdir/`
+
+You will get an error: `rm: cannot remove 'links/': Is a directory`. If you use `TAB autocompletion` that will happen automatically. If you then try:
+
+`rm -r linkdir/`
+
+The symlink will not be deleted, but _but every file in the directory will be_, which you probably did not want to do. 
+
+So, to sum up, when deleting symlinks to directories:
 
 #### WRONG method
 ```bash
@@ -231,13 +253,6 @@ rm link/
 ```bash
 rm link
 ```
-
-
-
-
-
-
-
 
 
 ## How do I know how much space I'm using anyway?
