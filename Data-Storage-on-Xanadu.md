@@ -143,6 +143,9 @@ Many Xanadu users will be able to save space by following these guidelines:
 - _Delete old data_. If you have published a dataset, uploaded it to the Sequence Read Archive at the NCBI, and have no concrete plans to revisit it in the near future, consider removing it entirely from Xanadu. 
 
 ### Create symbolic links instead of duplicating files. 
+CAUTION:
+1. Do not create symlinks to directories.
+2. Make sure to change the permissions of the files as recommended below.
 
 #### What are symbolic links?
 
@@ -166,8 +169,8 @@ ls -l /labs/CBC/day1/array/fastqData/
 -rwxrwxr-x 1 vsingh wegrzynlab  1722422 Jan  6  2021 sample46.fastq.gz
 # There are 47 fastq files,This is a truncated display
     
-# change permission of your source files from -rwxrwxr-x to -r-xr-xr-x
-chmod 555 /labs/CBC/day1/array/fastqData/*.fastq.gz
+# change permission of your source directory and files from -rwxrwxr-x to -r-xr-xr-x
+chmod -R 555 /labs/CBC/day1/array/fastqData
 
 # Lets check the files if desired permission is set.
 ls -l /labs/CBC/day1/array/fastqData
@@ -180,7 +183,7 @@ ls -l /labs/CBC/day1/array/fastqData
 -r-xr-xr-x 1 vsingh wegrzynlab  1722422 Jan  6  2021 sample46.fastq.gz
 ```
 
-The change in permission to `-r-xr-xr-x` is strongly recommended as it will prevent the accidental deletion of the files.
+#### The change in permission to `-r-xr-xr-x` is strongly recommended as it will prevent the accidental deletion of the files.
 
 The destination directory is `/labs/CBC/analysis/rawdata/`.  
 
