@@ -170,9 +170,9 @@ The advantage of symlinks is to avoid duplication of data while analyzing your d
 
 The example below demonstrates how to create symlinks for multiple files located in the source data directory.  The symlinks will be created in the analysis directory.
 
-Lets examine the contents ofthe source directory `/labs/CBC/day1/array/fastqData````
+Lets examine the contents ofthe source directory `/labs/CBC/day1/array/fastqData`
 
-```
+```bash
       #list contents of source directory
 ls -l /labs/CBC/day1/array/fastqData/
 
