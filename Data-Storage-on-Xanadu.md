@@ -162,15 +162,15 @@ For lab directories check [this site](http://usage.cam.uchc.edu/), which is upda
 
 ### Creating symbolic links. 
 
-##### What are symbolic links?
+#### What are symbolic links?
 
 **Symlinks** or **symbolic links** are analogous to shortcuts that are created in windows or mac operating systems.
 
-The advantage of symlinks is to avoid duplication of data while analyzing your data through multiple pipelines or software in cases when the user would like to have data files in the analyzing directory. Copying data sometimes can be a time-consuming process if the size is >5GB in size.  This does not implicate that copying of files <5GB is OK, ideally users should avoid copying data as much as possible.
+Symlinks help to avoid duplication of data while analyzing your data through multiple pipelines or software, particularly in cases when users would like to have data files in the analyzing directory (could be for convenience or due to demand of a particular application). Copying data sometimes can be a time-consuming process if the size is >5GB in size.  This does not implicate that copying of files <5GB is OK, ideally users should avoid copying data as much as possible.
 
-The example below demonstrates how to create symlinks for multiple files located in the source data directory.  The symlinks will be created in the analysis directory.
+The example below demonstrates how to create symlinks for multiple files located in the **source data directory**. In the example, symlinks will be created in the **analysis directory**.
 
-Lets examine the contents ofthe source directory `/labs/CBC/day1/array/fastqData`
+Let's examine the contents of the source directory `/labs/CBC/day1/array/fastqData`
 
 ```bash
 #list contents of source directory
@@ -202,7 +202,7 @@ The change in permission to `-r-xr-xr-x` is strongly recommended as it will prev
 
 The destination directory is `/labs/CBC/analysis/rawdata/`.  
 
-Lets create symlinks
+Now, let's create symlinks
 
 ```bash
 
@@ -220,7 +220,7 @@ done
 
 ```
 
-Now lets check if symlinks are created
+Time to check if symlinks are created
 
 ```bash
 ls -l /labs/CBC/analysis/rawdata/
@@ -231,4 +231,7 @@ lrwxrwxrwx 1 vsingh wegrzynlab 48 Sep 15 11:42 sample02.fastq.gz -> /labs/CBC/da
 lrwxrwxrwx 1 vsingh wegrzynlab 48 Sep 15 11:42 sample45.fastq.gz -> /labs/CBC/day1/array/fastqData/sample45.fastq.gz
 lrwxrwxrwx 1 vsingh wegrzynlab 48 Sep 15 11:42 sample46.fastq.gz -> /labs/CBC/day1/array/fastqData/sample46.fastq.gz
 ```
-the `l` in permission field `lrwxrwxrwx` shows that these are links which are also demonstrated by the last field `sample46.fastq.gz -> /labs/CBC/day1/array/fastqData/sample46.fastq.gz` displaying where the source file is located or where the link is pointing to.
+The `l` in permission field `lrwxrwxrwx` shows that these are **symlinks** which are also demonstrated by the last field `sample46.fastq.gz -> /labs/CBC/day1/array/fastqData/sample46.fastq.gz` displaying where the source file is located or where the link is pointing to.
+
+You can use these symlinks in your analysis as regular files.
+
