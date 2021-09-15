@@ -241,17 +241,17 @@ You will get an error: `rm: cannot remove 'links/': Is a directory`. If you use 
 
 `rm -r linkdir/`
 
-which we usually use to remove directories, the symlink will not be deleted, but _but every file in the directory will be_, which you probably did not want to do. 
+which we usually use to remove directories, the symlink will not be deleted, but _but every file in the linked directory will be_, which you probably did not want to do. 
 
 So, to sum up, when deleting symlinks to directories:
 
 #### WRONG method
 ```bash
-rm link/
+rm linkdir/
 ```
 #### CORRECT method
 ```bash
-rm link
+rm linkdir
 ```
 
 
