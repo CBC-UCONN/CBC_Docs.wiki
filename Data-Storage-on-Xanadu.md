@@ -160,3 +160,50 @@ To list storage for each subdirectory.
 
 For lab directories check [this site](http://usage.cam.uchc.edu/), which is updated daily. 
 
+### Creating symbolic links. 
+
+##### What are symbolic links?
+
+**Symlinks** or **symbolic links** are analogous to shortcuts that are created in windows or mac operating systems.
+
+The advantage of symlinks is to avoid duplication of data while analyzing your data through multiple pipelines or software in cases when the user would like to have data files in the analyzing directory. Copying data sometimes can be a time-consuming process if the size is >5GB in size.  This does not implicate that copying of files <5GB is OK, ideally users should avoid copying data as much as possible.
+
+The example below demonstrates how to create symlinks for multiple files located in the source data directory.  The symlinks will be created in the analysis directory.
+
+Lets examine the contents ofthe source directory `/labs/CBC/day1/array/fastqData````
+
+```
+      #list contents of source directory
+ls -l /labs/CBC/day1/array/fastqData/
+
+-rwxrwxr-x 1 vsingh wegrzynlab 25362757 Jan  6  2021 sample01.fastq
+-rwxrwxr-x 1 vsingh wegrzynlab 25330891 Jan  6  2021 sample02.fastq
+-rwxrwxr-x 1 vsingh wegrzynlab 25354638 Jan  6  2021 sample03.fastq
+...
+-rwxrwxr-x 1 vsingh wegrzynlab 25348974 Jan  6  2021 sample45.fastq
+-rwxrwxr-x 1 vsingh wegrzynlab  1722422 Jan  6  2021 sample46.fastq
+    # it has 47 files, I have truncated the output
+    
+    # change permission of your source files from -rwxrwxr-x to -r-xr-xr-x
+chmod 555 /labs/CBC/day1/array/fastqData/*.fastq
+
+    # Lets check the permission of files 
+ls -l /labs/CBC/day1/array/fastqData
+
+-r-xr-xr-x 1 vsingh wegrzynlab 25328825 Jan  6  2021 sample00.fastq
+-r-xr-xr-x 1 vsingh wegrzynlab 25362757 Jan  6  2021 sample01.fastq
+-r-xr-xr-x 1 vsingh wegrzynlab 25330891 Jan  6  2021 sample02.fastq
+-r-xr-xr-x 1 vsingh wegrzynlab 25354638 Jan  6  2021 sample03.fastq
+...
+-r-xr-xr-x 1 vsingh wegrzynlab 25341523 Jan  6  2021 sample44.fastq
+-r-xr-xr-x 1 vsingh wegrzynlab 25348974 Jan  6  2021 sample45.fastq
+-r-xr-xr-x 1 vsingh wegrzynlab  1722422 Jan  6  2021 sample46.fastq
+
+
+
+
+
+
+```
+
+
