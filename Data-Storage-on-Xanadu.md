@@ -233,11 +233,11 @@ If later you wish to remove `linkdir`, you must type:
 
 `rm linkdir`
 
-to remove the symlink. If instead you type:
+to remove the symlink. If instead you include a trailing slash:
 
 `rm linkdir/`
 
-You will get an error: `rm: cannot remove 'links/': Is a directory`. If you use `TAB autocompletion` that will happen automatically. If you then try:
+You will get an error: `rm: cannot remove 'links/': Is a directory`. If you use `TAB autocompletion` that trailing slash will be added automatically. If you then try:
 
 `rm -r linkdir/`
 
