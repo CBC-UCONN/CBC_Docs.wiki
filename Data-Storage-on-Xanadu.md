@@ -145,7 +145,7 @@ Many Xanadu users will be able to save space by following these guidelines:
 ### Create symbolic links instead of duplicating files. 
 CAUTION:
 1. Do not create symlinks to directories.
-2. Make sure to change the permissions of the files as recommended below.
+2. Make sure to change the permissions of the directory and files as recommended below.
 
 #### What are symbolic links?
 
@@ -219,6 +219,26 @@ lrwxrwxrwx 1 vsingh wegrzynlab 48 Sep 15 11:42 sample46.fastq.gz -> /labs/CBC/da
 The `l` in permission field `lrwxrwxrwx` shows that these are **symlinks**, also demonstrated by the last field `sample46.fastq.gz -> /labs/CBC/day1/array/fastqData/sample46.fastq.gz` displaying where the source file is located for each symlink.
 
 You can use these symlinks in your analysis as regular files.
+
+#### How to delete symlinks?
+This can be tricky, so if you can manage without deleting them then do not delete them. If you have to delete symlinks then do not use `TAB autocompletion` for specifying the link name. If you do use `TAB autocompletion`, remember to then take the backslash off and the rm command will remove your symbolic link. The `symlink` that is being deleted should not have `/` at the end. example deletion od symlink `link`
+
+#### WRONG method
+```bash
+rm link/
+```
+#### CORRECT method
+```bash
+rm link
+```
+
+
+
+
+
+
+
+
 
 ## How do I know how much space I'm using anyway?
 
