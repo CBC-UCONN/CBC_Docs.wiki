@@ -19,7 +19,7 @@ Globus File Transfer:
 
 2. Choose your local collection (your local computer will have the name that you assigned it during installation)
 
-3. Connect to UConn HPC by searching for "UCHC Globus Server" in the open "Collection" box
+3. Connect to UConn HPC by searching for "UCHC Globus Server" in the open collection box
 
 4. Select UCHC Globus Server and log in with your CAM credentials
 
