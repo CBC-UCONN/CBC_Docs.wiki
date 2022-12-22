@@ -31,9 +31,9 @@ Geneious is a software package which allows you to run many common bioinformatic
 
 3. Use the following URL to download the appropriate version for your computer:    
    
-4. http://geneious.cam.uchc.edu:8080/GeneiousServer/clients.jsp
+     http://geneious.cam.uchc.edu:8080/GeneiousServer/clients.jsp
   
-5. Select "Return to Home Page" and select the "Download the Geneious Server bundled plugin file"  link on the home page to download the correct plugins.
+4. Select "Return to Home Page" and select the "Download the Geneious Server bundled plugin file"  link on the home page to download the correct plugins.
 
 ### Installation and Log In
 
