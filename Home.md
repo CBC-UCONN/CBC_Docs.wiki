@@ -12,3 +12,4 @@ We will be adding more information to this site, but for the moment, please see 
 Commercial Software:
 
 - [ Geneious ](https://github.com/CBC-UCONN/CBC_Docs/wiki/Geneious)
+- [ IPA ](https://github.com/CBC-UCONN/CBC_Docs/wiki/IPA)
