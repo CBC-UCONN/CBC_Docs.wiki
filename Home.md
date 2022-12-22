@@ -11,7 +11,7 @@ We will be adding more information to this site, but for the moment, please see 
 ## Data Management:
 
 - [ Data Storage and Guidelines ](https://github.com/CBC-UCONN/CBC_Docs/wiki/Data-Storage-on-Xanadu)
-- [ Transfer Files ]
+- [ Transfer Files ](https://github.com/CBC-UCONN/CBC_Docs/wiki/File-Transfer)
 
 ## Commercial Software:
 
