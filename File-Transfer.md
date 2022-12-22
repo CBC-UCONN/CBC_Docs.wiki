@@ -1,6 +1,6 @@
 Globus File Transfer: 
 
-Installation:
+## Installation:
 
 1. Go to https://www.globus.org/data-transfer and click "Log In" 
 
@@ -13,7 +13,7 @@ Installation:
 5. Follow the installation prompts and then click "Log In"
 
 
-Transfer Files:
+## Transfer Files:
 
 1. Log in to the Globus web app: https://www.globus.org
 
