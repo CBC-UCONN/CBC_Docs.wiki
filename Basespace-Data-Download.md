@@ -22,9 +22,9 @@ Data may be downloaded at command line interface (be sure to use an interactive 
 
 3.  Create the following two directories in the directory where you would like to copy the data from basespace. If destination is not home, replace `~` with `/path/to/directory`
 
-```$ mkdir basespace       #(Following mounting of this directory, contents of your basespace account can be seen in this directory )```
+```$ mkdir basespace   #(you will be able to see contents of your basespace account in this directory)```
 
-```$ mkdir dinosaur        #(replace dinosaur with your project name, This is the directory where data will be transferred into from Basespace)```
+```$ mkdir dinosaur    #(replace dinosaur with your project name)```
 
 4.  Check available modules with `module avail` and look for basemount. Load the most recent basemount module:
 
