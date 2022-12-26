@@ -18,23 +18,31 @@ Data may be downloaded at command line interface (be sure to use an interactive 
 
 2.  Log in to Xanadu cluster using your CAM credentials and start an interactive session using the srun command
 
-    $ srun --pty -p general --qos=general --mem=2G bash
+    ```bash
+    srun --pty -p general --qos=general --mem=2G bash
+    ```
 
 3.  Create the following two directories in the directory where you would like to copy the data from basespace. If destination is not home, replace `~` with `/path/to/directory`
 
-    $ mkdir basespace   #(you will be able to see contents of your basespace account in this directory)
+    ```bash 
+    mkdir basespace   #(you will be able to see contents of your basespace account in this directory)
 
-    $ mkdir dinosaur    #(replace dinosaur with your project name)
+    mkdir dinosaur    #(replace dinosaur with your project name)
+    ```
 
 4.  Check available modules with `module avail` and look for basemount. Load the most recent basemount module:
 
-    $ module load basemount/0.13.3.1573
+    ```bash
+    module load basemount/0.13.3.1573
+    ```
 
 5.  Change permissions to allow mount and unmount of basespace directory:
 
-    $ chmod 777 ~
+    ```bash
+    chmod 777 ~
 
-    $ basemount basespace
+    basemount basespace
+    ```
 
 It will give the following output:
 
@@ -44,69 +52,7 @@ It will give the following output:
 
 6.  Copy the URL from your output shown in the example in the red box and paste in browser. (Do not copy from the above example, copy from your output)! This will open up the Basespace login window. Log in using your credentials and that will authenticate the connection. It may not ask for authentication in future sessions. 
 
-7.  Your datasets (fast.gz files) are not available in 
-    `basespace/Projects/$PROJECT_NAME/Samples/$SAMPLE_NAME/Files/`
-
-8.  Next copy fastq.gz files from the `$PROJECT_NAME` directory to local directory. In this example we have named our `$PROJECT_NAME` `dinosaur`:
-
-    $ cd basespace/Projects/dinosaur/Samples/
-    $ sample_list=$(ls)
-    $ for each in $sample_list
-    > do
-    > mkdir ~/dinosaur/$each
-    > cp $each/Files/*.fastq* ~/dinosaur/$each/
-    > done
-    $ cd ~
-
-Once this has finished running, check to ensure transfer.
-
-9.   Next unmount the directory. Use the following code if you are downloading in home directory:
-
-    $ basemount --unmount basespace
-
-    $ chmod 700 ~
-
-If you are not in your home directory simply execute:
-
-    $ basemount --unmount basespace
-
-### Script Example
-
-If you want to download your data with a script, here is an example for the Xanadu cluster: 
-
-In the directory you are trying to download data in:
-
-    $ nano basespace_download.sh
-
-Use the following script as an outline to put in the text editor:
-
-    #!/bin/bash
-    # Submission script for Xanadu
-    #SBATCH --job-name=Basespace_dwnld
-    #SBATCH --mail-user=first.last@uconn.edu
-    #SBATCH --mail-type=ALL
-    #SBATCH --ntasks=1
-    #SBATCH --cpus-per-task=1
+7.  Your datasets (fast.gz files) are now available in `basespace/Projects/$PROJECT_NAME/Samples/$SAMPLE_NAME/Files/`
 
 
-    module load basemount/0.13.3.1573
-    PROJECT_NAME=
-    mkdir -p basespace
-    chmod 777 ~
-    mkdir $PROJECT_NAME  
-    basemount basespace
-    cd basespace/Projects/$PROJECT_NAME/
-    sample_list=$(ls)
-    for each in $sample_list
-    do
-       mkdir ~/$PROJECT_NAME/$each
-       cp $each/Files/*.fastq* ~/$PROJECT_NAME/$each/
-    done
-    cd ~
-    basemount --unmount basespace
-    chmod 700 ~
-
-
-Run the script:
-
-    $ SBATCH basespace_download.sh
+8.  Copy fastq.gz files from the `$PROJECT_NAME` directory to local directory. In this example `$PROJECT_NAME` is `dinosaur`:
