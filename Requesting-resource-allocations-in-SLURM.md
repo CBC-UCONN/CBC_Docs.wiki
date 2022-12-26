@@ -3,6 +3,8 @@
 1. [How many (and which) resources should I request?](#how-many-and-which-resources-should-i-request)
 2. [What are the consequences of asking for the wrong resources?](#What-are-the-consequences-of-asking-for-the-wrong-resources)
 3. [How do I decide what to request?](#How-do-I-decide-what-to-request)
+* -[Tasks](#the-number-of-tasks)
+* -[Nodes](#the-number-of-nodes)
       -[Tasks](#the-number-of-tasks)
       -[Nodes](#the-number-of-nodes)
       -[Cores](#the-number-of-cores)
