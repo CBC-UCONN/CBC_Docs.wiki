@@ -2,16 +2,21 @@
 
 This site serves to organize some of the documentation we create for users of the UConn Computational Biology Core and the Xanadu computer cluster. You can also access this documentation through our [website](https://bioinformatics.uconn.edu/). 
 
+## Xanadu HPC Information
+
 ## SLURM Resources
 
 - [ Requesting resource allocations in SLURM ](Requesting-resource-allocations-in-SLURM)
 - [ Using job arrays in SLURM ](https://github.com/CBC-UCONN/CBC_Docs/wiki/Job-arrays-on-Xanadu)
 - [ Monitoring cluster usage ](https://github.com/CBC-UCONN/CBC_Docs/wiki/Monitoring-cluster-usage)
 
-## Data Management:
+## UNIX and R
+
+## Data Management and Transfer:
 
 - [ Data Storage and Guidelines ](https://github.com/CBC-UCONN/CBC_Docs/wiki/Data-Storage-on-Xanadu)
 - [ Transfer Files ](https://github.com/CBC-UCONN/CBC_Docs/wiki/File-Transfer)
+- [ Data Download from Basespace ]
 
 ## Commercial Software:
 
