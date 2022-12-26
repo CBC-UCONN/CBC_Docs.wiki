@@ -53,9 +53,8 @@ It will give the following output:
     > mkdir ~/dinosaur/$each
     > cp $each/Files/*.fastq* ~/dinosaur/$each/
     > done
-    $ cd ~
+    $ cd ~```
 
-```
 Once this has finished running, check to ensure transfer.
 
 10.   Next unmount the directory. Use the following code if you are downloading in home directory:
@@ -78,8 +77,7 @@ In the directory you are trying to download data in:
 
 Use the following script as an outline to put in the text editor:
 
-    ```
-    #!/bin/bash
+    ```#!/bin/bash
     # Submission script for Xanadu
     #SBATCH --job-name=Basespace_dwnld
     #SBATCH --mail-user=first.last@uconn.edu
@@ -103,9 +101,8 @@ Use the following script as an outline to put in the text editor:
     done
     cd ~
     basemount --unmount basespace
-    chmod 700 ~
+    chmod 700 ~```
 
-```
 
 Run the script:
 
