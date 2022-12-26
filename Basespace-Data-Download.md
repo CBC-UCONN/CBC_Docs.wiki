@@ -18,21 +18,21 @@ Data may be downloaded at command line interface (be sure to use an interactive 
 
 2.  Log in to Xanadu cluster using your CAM credentials and start an interactive session using the srun command
 
-    ```srun --pty -p general --qos=general --mem=2G bash```
+    srun --pty -p general --qos=general --mem=2G bash
 
 3.  Create the following two directories in the directory where you would like to copy the data from basespace. If destination is not home, replace `~` with `/path/to/directory`
 
-    ```$ mkdir basespace   #(you will be able to see contents of your basespace account in this directory)```
+    $ mkdir basespace   #(you will be able to see contents of your basespace account in this directory)
 
-    ```$ mkdir dinosaur    #(replace dinosaur with your project name)```
+    $ mkdir dinosaur    #(replace dinosaur with your project name)
 
 4.  Check available modules with `module avail` and look for basemount. Load the most recent basemount module:
 
-    ```$ module load basemount/0.13.3.1573```
+    $ module load basemount/0.13.3.1573
 
 5.  Change permissions to allow mount and unmount of basespace directory:
 
-    ```$ chmod 777 ~```
+    $ chmod 777 ~
 
     ```$ basemount basespace```
 
@@ -44,16 +44,16 @@ It will give the following output:
 7.  Your datasets (fast.gz files) are not available in 
     `basespace/Projects/$PROJECT_NAME/Samples/$SAMPLE_NAME/Files/`
 
-9.  Next copy fastq.gz files from the $PROJECT_NAME directory to local directory. In this example we have named our $PROJECT_NAME dinosaur:
+9.  Next copy fastq.gz files from the `$PROJECT_NAME` directory to local directory. In this example we have named our `$PROJECT_NAME` `dinosaur`:
 
-    ```$ cd basespace/Projects/dinosaur/Samples/
+    $ cd basespace/Projects/dinosaur/Samples/
     $ sample_list=$(ls)
     $ for each in $sample_list
     > do
     > mkdir ~/dinosaur/$each
     > cp $each/Files/*.fastq* ~/dinosaur/$each/
     > done
-    $ cd ~```
+    $ cd ~
 
 Once this has finished running, check to ensure transfer.
 
