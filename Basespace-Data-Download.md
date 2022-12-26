@@ -29,13 +29,15 @@ Data may be downloaded at command line interface (be sure to use an interactive 
 
 5.  Change permissions to allow mount and unmount of basespace directory:
 
-```$chmod 777 ~```
+```$chmod 777 ~
 
-```$basemount basespace```
+$basemount basespace```
 
 It will give the following output:
 ![Selection_074-768x495](https://user-images.githubusercontent.com/78560633/209580914-11263369-20cb-42b5-a872-c54622b99124.png)
+
 6.  Copy the URL from your output shown in the example in the red box and paste in browser. (Do not copy from the above example, copy from your output)! This will open up the Basespace login window. Log in using your credentials and that will authenticate the connection. It may not ask for authentication in future sessions. 
+
 7.  Your datasets (fast.gz files) are not available in 
 `basespace/Projects/$PROJECT_NAME/Samples/$SAMPLE_NAME/Files/`
 
