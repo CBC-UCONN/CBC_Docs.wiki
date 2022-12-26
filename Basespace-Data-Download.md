@@ -29,9 +29,9 @@ Data may be downloaded at command line interface (be sure to use an interactive 
 
 5.  Change permissions to allow mount and unmount of basespace directory:
 
-```$ chmod 777 ~
+$ chmod 777 ~
 
-$ basemount basespace```
+$ basemount basespace
 
 It will give the following output:
 ![Selection_074-768x495](https://user-images.githubusercontent.com/78560633/209580914-11263369-20cb-42b5-a872-c54622b99124.png)
