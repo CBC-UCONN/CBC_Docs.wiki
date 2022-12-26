@@ -59,13 +59,13 @@ Once this has finished running, check to ensure transfer.
 
 10.   Next unmount the directory. Use the following code if you are downloading in home directory:
 
-    ```$ basemount --unmount basespace```
+    $ basemount --unmount basespace
 
-    ```$ chmod 700 ~```
+    $ chmod 700 ~
 
 If you are not in your home directory simply execute:
 
-    ```$ basemount --unmount basespace```
+    $ basemount --unmount basespace
 
 ### Script Example
 
@@ -73,11 +73,11 @@ If you want to download your data with a script, here is an example for the Xana
 
 In the directory you are trying to download data in:
 
-    ```$ nano basespace_download.sh```
+    $ nano basespace_download.sh
 
 Use the following script as an outline to put in the text editor:
 
-    `#!/bin/bash
+    #!/bin/bash
     # Submission script for Xanadu
     #SBATCH --job-name=Basespace_dwnld
     #SBATCH --mail-user=first.last@uconn.edu
@@ -101,9 +101,9 @@ Use the following script as an outline to put in the text editor:
     done
     cd ~
     basemount --unmount basespace
-    chmod 700 ~`
+    chmod 700 ~
 
 
 Run the script:
 
-    `$ SBATCH basespace_download.sh`
+    $ SBATCH basespace_download.sh
