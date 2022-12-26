@@ -77,7 +77,7 @@ In the directory you are trying to download data in:
 
 Use the following script as an outline to put in the text editor:
 
-    ```#!/bin/bash
+    `#!/bin/bash
     # Submission script for Xanadu
     #SBATCH --job-name=Basespace_dwnld
     #SBATCH --mail-user=first.last@uconn.edu
@@ -101,9 +101,9 @@ Use the following script as an outline to put in the text editor:
     done
     cd ~
     basemount --unmount basespace
-    chmod 700 ~```
+    chmod 700 ~`
 
 
 Run the script:
 
-    ```$ SBATCH basespace_download.sh```
+    `$ SBATCH basespace_download.sh`
