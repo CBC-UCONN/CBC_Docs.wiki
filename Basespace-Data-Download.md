@@ -5,7 +5,9 @@ Majority of NGS sequencing facilities provide Illumina sequencing data to client
 ### Transfer data from sequencing facility to clients basespace account:
 
 1.  Create an account on basespace (free service) and provide account details (email associated with basespace account) to sequencing facility.
+
 2.  Sequencing facility shares data or transfers the ownership using the your e-mail associated with the basespace account (you will get an e-mail notification).
+
 3.  Log in to basespace account, accept ownership of data, and data is transferred to your account.
 
 ### Download Data from a User Basespace Account
@@ -13,6 +15,7 @@ Majority of NGS sequencing facilities provide Illumina sequencing data to client
 Data may be downloaded at command line interface (be sure to use an interactive session) or with a script.
 
 1.  (Executed on [Basespace](https://basespace.illumina.com/home/index) website) Log in to your [Basespace](https://basespace.illumina.com/home/index) account and find the data related to your project. Select Project and then Samples to see available data sets.
+
 2.  Log in to Xanadu cluster using your CAM credentials and start an interactive session using the srun command
 
 ```srun --pty -p general --qos=general --mem=2G bash```
@@ -29,9 +32,9 @@ Data may be downloaded at command line interface (be sure to use an interactive 
 
 5.  Change permissions to allow mount and unmount of basespace directory:
 
-$ chmod 777 ~
+```$ chmod 777 ~```
 
-$ basemount basespace
+```$ basemount basespace```
 
 It will give the following output:
 ![Selection_074-768x495](https://user-images.githubusercontent.com/78560633/209580914-11263369-20cb-42b5-a872-c54622b99124.png)
