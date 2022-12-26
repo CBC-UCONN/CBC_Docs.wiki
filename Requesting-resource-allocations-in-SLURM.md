@@ -103,7 +103,7 @@ There aren't hard limits on memory usage, so your process may start using more m
 
 `--qos`: Each partition has an associated quality of service. If you submit to the general, amd or xeon partitions you should set `--qos=general`. If you submit to the himem partitions you should set `--qos=himem`. For a listing of partitions and qualities of service see [here](https://bioinformatics.uconn.edu/resources-and-events/tutorials-2/xanadu/#Xanadu_5). 
 
-### How to request Node features by using Slurm constraints
+### Request Node features by using Slurm constraints
 
 As defined in the [SLURM](https://slurm.schedmd.com/archive/slurm-18.08.5/sbatch.html#OPT_constraint) documentation, when a job requires specific hardware features on a compute node, a user may specfiy feature contstraints in their `sbatch` file using the `-C or --contraint` options
 
