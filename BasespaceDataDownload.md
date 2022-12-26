@@ -46,10 +46,14 @@ $ cd ~
 Once this has finished running, check to ensure transfer.
 
 10.   Next unmount the directory. Use the following code if you are downloading in home directory:
-$ basemount --unmount basespace
-$chmod 700 ~
+
+`$ basemount --unmount basespace`
+
+`$ chmod 700 ~`
+
 If you are not in your home directory simply execute:
-basemount --unmount basespace
+
+`basemount --unmount basespace`
 
 ### Script Example
 
@@ -59,28 +63,36 @@ In the directory you are trying to download data in:
 `nano basespace_download.sh`
 
 Use the following script as an outline to put in the text editor:
+
+```
 #!/bin/bash
 # Submission script for Xanadu
 #SBATCH --job-name=Basespace_dwnld
 #SBATCH --mail-user=first.last@uconn.edu
 #SBATCH --mail-type=ALL
-`#SBATCH --ntasks=1`
-`#SBATCH --cpus-per-task=1`
-`module load basemount/0.13.3.1573`
-`PROJECT_NAME=`
-`mkdir -p basespace`
-`chmod 777 ~`
-`mkdir $PROJECT_NAME  `
-`basemount basespace`
-`cd basespace/Projects/$PROJECT_NAME/`
-`sample_list=$(ls)`
-`for each in $sample_list`
-`do`
-   `mkdir ~/$PROJECT_NAME/$each`
-   `cp $each/Files/*.fastq* ~/$PROJECT_NAME/$each/`
-`done`
-`cd ~`
-`basemount --unmount basespace`
-`chmod 700 ~`
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=1
+
+
+module load basemount/0.13.3.1573
+PROJECT_NAME=
+mkdir -p basespace
+chmod 777 ~
+mkdir $PROJECT_NAME  
+basemount basespace
+cd basespace/Projects/$PROJECT_NAME/
+sample_list=$(ls)
+for each in $sample_list
+do
+   mkdir ~/$PROJECT_NAME/$each
+   cp $each/Files/*.fastq* ~/$PROJECT_NAME/$each/
+done
+cd ~
+basemount --unmount basespace
+chmod 700 ~
+
+```
+
 Run the script:
+
 `SBATCH basespace_download.sh`
