@@ -19,15 +19,20 @@ Data may be downloaded at command line interface (be sure to use an interactive 
 
 3.  Create the following two directories in the directory where you would like to copy the data from basespace. If destination is not home, replace `~` with `/path/to/directory`
 
-$mkdir basespace       #(Following mounting of this directory, contents of your basespace account can be seen in this directory )
-$mkdir dinosaur        #(replace dinosaur with your project name, This is the directory where data will be transferred into from Basespace)
+```$ mkdir basespace       #(Following mounting of this directory, contents of your basespace account can be seen in this directory )```
+
+```$ mkdir dinosaur        #(replace dinosaur with your project name, This is the directory where data will be transferred into from Basespace)```
 
 4.  Check available modules with `module avail` and look for basemount. Load the most recent basemount module:
-`$module load basemount/0.13.3.1573`
+
+```$ module load basemount/0.13.3.1573```
 
 5.  Change permissions to allow mount and unmount of basespace directory:
-$chmod 777 ~
-$basemount basespace
+
+```$chmod 777 ~```
+
+```$basemount basespace```
+
 It will give the following output:
 ![Selection_074-768x495](https://user-images.githubusercontent.com/78560633/209580914-11263369-20cb-42b5-a872-c54622b99124.png)
 6.  Copy the URL from your output shown in the example in the red box and paste in browser. (Do not copy from the above example, copy from your output)! This will open up the Basespace login window. Log in using your credentials and that will authenticate the connection. It may not ask for authentication in future sessions. 
@@ -35,7 +40,8 @@ It will give the following output:
 `basespace/Projects/$PROJECT_NAME/Samples/$SAMPLE_NAME/Files/`
 
 9.  Next copy fastq.gz files from the $PROJECT_NAME directory to local directory. In this example we have named our $PROJECT_NAME dinosaur:
-$ cd basespace/Projects/dinosaur/Samples/
+
+```$ cd basespace/Projects/dinosaur/Samples/
 $ sample_list=$(ls)
 $ for each in $sample_list
 > do
@@ -43,24 +49,26 @@ $ for each in $sample_list
 > cp $each/Files/*.fastq* ~/dinosaur/$each/
 > done
 $ cd ~
+```
 Once this has finished running, check to ensure transfer.
 
 10.   Next unmount the directory. Use the following code if you are downloading in home directory:
 
-`$ basemount --unmount basespace`
+```$ basemount --unmount basespace```
 
-`$ chmod 700 ~`
+```$ chmod 700 ~```
 
 If you are not in your home directory simply execute:
 
-`basemount --unmount basespace`
+```$ basemount --unmount basespace```
 
 ### Script Example
 
 If you want to download your data with a script, here is an example for the Xanadu cluster: 
 
 In the directory you are trying to download data in:
-`nano basespace_download.sh`
+
+```$ nano basespace_download.sh```
 
 Use the following script as an outline to put in the text editor:
 
@@ -95,4 +103,4 @@ chmod 700 ~
 
 Run the script:
 
-`SBATCH basespace_download.sh`
+```$ SBATCH basespace_download.sh```
