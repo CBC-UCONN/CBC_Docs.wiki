@@ -1,4 +1,20 @@
-# How many (and which) resources should I request?
+# SLURM Resource Request Guidelines
+
+1. [How many (and which) resources should I request?](#how-many-and-which-resources-should-i-request)
+2. [What are the consequences of asking for the wrong resources?](#What-are-the-consequences-of-asking-for-the-wrong-resources)
+3. [How do I decide what to request?](#How-do-I-decide-what-to-request)
+      -[Tasks](#the-number-of-tasks)
+      -[Nodes](#the-number-of-nodes)
+      -[Cores](#the-number-of-cores)
+      -[Memory](#the-quantity-of-memory)
+      -[Partition](#the-partition)
+      -[Quality of Service (qos)](#the-quality-of-service)
+      -[Node Features with SLURM Constraints](#request-node-features-by-using-slurm-constraints)
+4. [Array Jobs](#for-array-jobs)
+5. [After the job finishes: did you request the right resources?](#after-the-job-finishes-did-you-request-the-right-resources)
+6. [Examples](#a-few-examples)
+
+## How many (and which) resources should I request?
 
 When you submit a job to the SLURM job scheduler on the Xanadu cluster, you must specify how many resources (nodes, cpus, memory) you need and which partition to submit to. But how to decide? This document will give new users some brief guidance. For more in-depth information on using the Xanadu cluster, see [here](https://bioinformatics.uconn.edu/resources-and-events/tutorials-2/xanadu/).
 
