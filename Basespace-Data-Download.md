@@ -2,7 +2,7 @@
 
 Majority of NGS sequencing facilities provide Illumina sequencing data to clients using Illumina's cloud service [Basespace](https://login.illumina.com/platform-services-manager/?rURL=https://basespace.illumina.com&clientId=basespace&clientVars=aHR0cHM6Ly9iYXNlc3BhY2UuaWxsdW1pbmEuY29tL2Rhc2hib2FyZA&redirectMethod=GET#/). Transfer data from Basespace to Xanadu with the following steps:
 
-### Transfer data from sequencing facility to clients basespace account:
+### Transfer data from sequencing facility to basespace account:
 
 1.  Create an account on basespace (free service) and provide account details (email associated with basespace account) to sequencing facility.
 
