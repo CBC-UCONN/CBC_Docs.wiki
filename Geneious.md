@@ -29,7 +29,7 @@ Geneious is a software package which allows you to run many common bioinformatic
  
    [UConn Health CAM VPN Tutorial](https://health.uconn.edu/high-performance-computing/tutorials/cam-vpn/)
 
-3. Use the following URL to download the appropriate version for your computer:    
+3. Use the following URL to download the 2022.0.1 version for your computer:    
    
      http://geneious.cam.uchc.edu:8080/GeneiousServer/clients.jsp
   
