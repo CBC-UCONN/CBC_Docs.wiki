@@ -16,7 +16,7 @@ This site serves to organize some of the documentation we create for users of th
 
 - [ Data Storage and Guidelines ](https://github.com/CBC-UCONN/CBC_Docs/wiki/Data-Storage-on-Xanadu)
 - [ Transfer Files ](https://github.com/CBC-UCONN/CBC_Docs/wiki/File-Transfer)
-- [ Data Download from Basespace ]
+- [ Data Download from Basespace ](https://github.com/CBC-UCONN/CBC_Docs/wiki/Basespace-Data-Download)
 
 ## Commercial Software:
 
