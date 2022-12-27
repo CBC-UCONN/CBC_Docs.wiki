@@ -56,3 +56,69 @@ It will give the following output:
 
 
 8.  Copy fastq.gz files from the `$PROJECT_NAME` directory to local directory. In this example `$PROJECT_NAME` is `dinosaur`:
+
+    ```bash
+    cd basespace/Projects/dinosaur/Samples/
+    sample_list=$(ls)
+    for each in $sample_list
+    > do
+    > mkdir ~/dinosaur/$each
+    > cp $each/Files/*.fastq* ~/dinosaur/$each/
+    > done
+    cd ~
+    ```
+Once this is completed, check to ensure transfer.
+
+9.  Unmount basespace:
+    
+    ```bash
+    basemount --unmount basespace
+    chmod 700 ~ #only if you are downloading in your home directory
+    ```
+    
+### Download Data with a Script
+
+Use a text editor:
+
+```bash
+nano basespace_download.sh
+```
+
+Then modify the following code to use as your own script:
+
+```bash
+#!/bin/bash
+#SBATCH --job-name=Basespace_download
+#SBATCH --mail-user=first.last@uconn.edu
+#SBATCH --mail-type=ALL
+#SBATCH -n 1
+#SBATCH -c 1
+#SBATCH --partition=general
+#SBATCH --qos=general
+#SBATCH -o %x_%j.out
+#SBATCH -e %x_%j.err
+
+module load basemount/0.13.3.1573
+
+PROJECT_NAME=$<your project name>
+mkdir -p basespace
+
+basemount basespace
+cd basespace/Projects/$PROJECT_NAME/
+sample_list=$(ls)
+for each in $sample_list
+do
+    mkdir ~/$PROJECT_NAME/$each
+    cp $each/Files/*.fastq* ~/$PROJECT_NAME/$each/
+done
+
+cd ~
+basemount --unmount basespace
+chmod 700 ~
+```
+
+Run the script in the directory you would like the files copied to:
+
+```bash
+SBATCH basespace_download.sh
+```
