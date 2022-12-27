@@ -1,8 +1,8 @@
 # Data Transfer Guidelines
 
-1.  [Globus File Transfer](#globus-file-transfer): preferred method especially datasets greater than 1GB
+1.  [Globus File Transfer](#globus-file-transfer): Preferred method, especially for datasets greater than 1GB
 2.  [Secure Copy (scp)](#secure-copy-scp): Advisable only if the data file size is less than 1GB
-3.  [ncftp Transfer Between Clusters](#ncftp-transfer-between-clusters): Transfer data to Xanadu from an fops server
+3.  [ncftp Transfer Between Clusters](#ncftp-transfer-between-clusters): Transfer data to Xanadu from an ftps server
 
 ## Globus File Transfer: 
 
