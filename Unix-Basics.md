@@ -1,12 +1,12 @@
 # Unix/Linux Command Line Basics
 
 * [Basics](#basics)
-    *
-    *
-    *
-    *
-    *
-* [Finding Things]
+    * [Notes](#notes)
+    * [Orientation](#orientation)
+    * [Files and Directories](#files-and-directories)
+    * [Handy Shortcuts](#handy-shortcuts)
+    * [Unix Help](#unix-help)
+* [Finding Things](#finding-things)
 *
 
 ## Basics
@@ -63,6 +63,7 @@ mv <name> <path>    # moves file/directory as specified in path
 * `history` shows all commands you have used recently
 * The tab key will auto complete a file/directory
 * `q` exit out of text file viewing
+* `|` execute two commands together by piping ( | ) one after the other
 * control shortcuts in command line
     ```bash
     ctrl+a # cursor to beginning of command line
@@ -84,3 +85,58 @@ soap -h         # for less standard programs
 For more on universally available Linux commands with detailed examples and explanations: http://www.linuxconfig.org/linux-commands
 
 ## Finding Things
+
+### Finding files, directories, applications
+
+```bash
+find <location to search> -options <what to find> 
+find . -name *.txt           # find files in the current directory that end in .txt
+find . -iname *.txt          # same as above, but case insensitive
+find ~ -type f -mtime -2     # find all files you have modified in the last two days
+# other useful arguments : -user <user name>, -group <group name>, -ctime <number of days ago changed> 
+locate <pattern>             # foods foxes and directories that are written into update
+which <application_name>     # find location of application
+whereis <application_name>   # searches for executables in set of directories
+dpkg -l | grep <mypattern>   # find Debian packages and refine search with grep pattern
+```
+
+### Finding things in files
+#### grep
+```bash
+grep <pattern> <file>    # provides lines in file where pattern appears
+grep -H <pattern>        # -H prints out file name in front of pattern 
+grep <'pattern'> file    # if pattern is shell function uses single quotes
+grep <pattern> file | wc # pipes line with pattern into word count
+```
+#### wc
+```bash
+wc <filename>      # output shows number of lines, words, bytes
+wc -l <filename>   # print number of lines in a file
+wc -w <filename>   # print number of words in a file
+wc -c <filename>   # display the count of bytes in a file
+wc -m <filename>   # print the count of characters from a file
+wc -L <filename>   # print only the length of the longest line in a file
+```
+
+## Permissions and Ownership
+
+* rwx: read write execute
+* when listed in triplet (ex. drwxrwxrwx)
+    * d: directory
+    * first triplet: user permissions (u)
+    * second triplet: group permissions (g)
+    * third triplet: world permissions (o)
+* + to add permissions
+* - to remove permissions
+* = to make permissions specified the only permissions that file has
+
+```bash
+ls -al                                   # list information for each file in the directory
+chmod ug+rx <file>                       # give user and group read and execute permissions
+chmod ugo-rwx <file>                     # remove all permissions from all users of group
+chown <user> <file or directory>         # changes user ownership
+chgrp <group> <file or directory>        # changes group ownership
+chown <user>:<group> <file or directory> # changes user and group ownership
+```
+
+
