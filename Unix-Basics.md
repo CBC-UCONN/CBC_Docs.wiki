@@ -57,12 +57,23 @@ mv <name1> <name2>  # renames directories or files
 mv <name> <path>    # moves file/directory as specified in path
 ```
 
+### Text Viewing
+```bash
+more <file>          # views text, use space bar to browse and q to text
+less <file>          # more versatile text viewer than 'more'
+                     # q to exit
+                     # G to jump to end of text
+                     # g to go to beginning
+                     # / find forward
+                     # ? find backwards
+cat <file> <output>  # concatenates files and prints content to standard output
+head -<number> <
+```
 ### Handy Shortcuts
 
 * Using the up arrow and down arrow will scroll through command history
 * `history` shows all commands you have used recently
 * The tab key will auto complete a file/directory
-* `q` exit out of text file viewing
 * `|` execute two commands together by piping ( | ) one after the other
 * control shortcuts in command line
     ```bash
@@ -126,9 +137,9 @@ wc -L <filename>   # print only the length of the longest line in a file
     * first triplet: user permissions (u)
     * second triplet: group permissions (g)
     * third triplet: world permissions (o)
-* + to add permissions
-* - to remove permissions
-* = to make permissions specified the only permissions that file has
+* (+) to add permissions
+* (-) to remove permissions
+* (=) to make permissions specified the only permissions that file has
 
 ```bash
 ls -al                                   # list information for each file in the directory
