@@ -32,7 +32,9 @@ cd ..         # moves you one directory up
 cd ../..      # moves two directories up (and so on)
 cd -          # go back to where you were before the last directory change
 ```
-#### The tilde symbol (~) is the path to your home directory and a period/dot (.) refers to the present working directory. This will happen anywhere on the command line:
+#### The tilde symbol (~) is the path to your home directory
+#### Period/dot (.) refers to the present working directory. 
+#### This will happen anywhere on the command line:
 ```bash
 echo ~        # view the complete path of your home (similar to pwd)
 find ~        # list all your files (including everything in sub-directories)
@@ -74,7 +76,7 @@ head -<number> <
 * Using the up arrow and down arrow will scroll through command history
 * `history` shows all commands you have used recently
 * The tab key will auto complete a file/directory
-* `|` execute two commands together by piping ( | ) one after the other
+* `|` execute two commands together with a pipe ( | )
 * control shortcuts in command line
     ```bash
     ctrl+a # cursor to beginning of command line
@@ -105,13 +107,13 @@ find . -name *.txt           # find files in the current directory that end in .
 find . -iname *.txt          # same as above, but case insensitive
 find ~ -type f -mtime -2     # find all files you have modified in the last two days
 # other useful arguments : -user <user name>, -group <group name>, -ctime <number of days ago changed> 
-locate <pattern>             # foods foxes and directories that are written into update
+locate <pattern>             # finds files and directories that are written into update
 which <application_name>     # find location of application
 whereis <application_name>   # searches for executables in set of directories
 dpkg -l | grep <mypattern>   # find Debian packages and refine search with grep pattern
 ```
 
-### Finding things in files
+### Finding things in files, extracting text
 #### grep
 ```bash
 grep <pattern> <file>    # provides lines in file where pattern appears
@@ -128,7 +130,20 @@ wc -c <filename>   # display the count of bytes in a file
 wc -m <filename>   # print the count of characters from a file
 wc -L <filename>   # print only the length of the longest line in a file
 ```
-
+#### sed
+```bash
+sed 's/<original>/<new>/' <file>  # replace first instance of "original" on each line of file with "new"
+sed 's/<original>/<new>/g' <file> # replace all instances of "original" with "new" in file
+```
+#### Indicate a pattern or Extract a basename
+```bash
+*               # the asterisk will represent any characters in a file name
+*.txt           # all files that end in .txt
+sample1*        # all the files that begin with sample 1
+* *             # all the files with a space in the name
+\               #
+basename sample1.fastq.gz fastq.gz      #
+```
 ## Permissions and Ownership
 
 * rwx: read write execute
