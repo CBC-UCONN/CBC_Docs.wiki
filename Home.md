@@ -12,6 +12,11 @@ This site serves to organize some of the documentation we create for users of th
 
 ## UNIX and R
 
+- [ Unix Basics ]
+- [ Unix Examples ]
+- [ Vim Editor ]
+- [ Introduction to R ]
+
 ## Data Management and Transfer:
 
 - [ Data Storage and Guidelines ](https://github.com/CBC-UCONN/CBC_Docs/wiki/Data-Storage-on-Xanadu)
