@@ -78,3 +78,10 @@ The general syntax for using scp is `scp [source] [destination]`
 ## ncftp Transfer Between Clusters
 
 1.  Start an interactive session
+
+2.  Use ncftp to transfer the data to Xanadu from a ftps server:
+
+```bash
+ncftp ftp://ftp.ncbi.nlm.nih.gov/refseq/release/complete/
+ncftp /refseq/release/complete > get complete.1.1.genomic.fna.gz
+```
