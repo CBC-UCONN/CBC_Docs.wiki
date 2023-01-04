@@ -106,7 +106,7 @@ soap -h         # for less standard programs
 ```
 ### Useful Unix Commands
 
-```bash
+
 
 For more on universally available Linux commands with detailed examples and explanations: http://www.linuxconfig.org/linux-commands
 
