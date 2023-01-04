@@ -11,7 +11,7 @@ This site serves to organize some of the documentation we create for users of th
 
 ## UNIX and R
 
-- [ Unix Basics ]
+- [ Unix Basics ](https://github.com/CBC-UCONN/CBC_Docs/wiki/Unix-Basics)
 - [ Unix Examples ]
 - [ Vim Editor ]
 - [ Introduction to R ]
