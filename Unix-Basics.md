@@ -1,25 +1,22 @@
 # Unix/Linux Command Line Basics
 
-* [Basics](#basics)
-    * [Notes](#notes)
-    * [Orientation](#orientation)
-    * [Files and Directories](#files-and-directories)
-    * [Text Viewing](#text-viewing)
-    * [Handy Shortcuts](#handy-shortcuts)
-    * [Unix Help](#unix-help)
-    * [Useful Unix Commands](#useful-unix-commands)
+* [Notes](#notes)
+* [Orientation](#orientation)
+* [Files and Directories](#files-and-directories)
+* [Text Viewing](#text-viewing)
+* [Handy Shortcuts](#handy-shortcuts)
+* [Unix Help](#unix-help)
+* [Useful Unix Commands](#useful-unix-commands)
 * [Finding Things](#finding-things)
 * [Permissions and Ownership](#permissions-and-ownership)
-* 
+* [Loading Software]
 
-## Basics
-
-### Notes
+## Notes
 * Unix/Linux command line is case sensitive
 * the hash/pound sign (#) indicates end of a command the start of a comment
 * the notation <...> refers to variables and file names that need to be specified by the user. The symbols < and > need to be excluded
 
-### Orientation
+## Orientation
 
 #### Viewing and Changing the present working directory
 ```bash
@@ -58,7 +55,7 @@ du -sh *               #displays disk space usage of individual files/directorie
 du -s * | sort -nr     # shows disk space used by different directories/files sorted by size
 ```
 
-### Files and Directories
+## Files and Directories
 ```bash
 mkdir <dir_name>    # creates specified directory
 rmdir <dir_name>    # removes an empty directory
@@ -69,7 +66,7 @@ mv <name1> <name2>  # renames directories or files
 mv <name> <path>    # moves file/directory as specified in path
 ```
 
-### Text Viewing
+## Text Viewing
 ```bash
 more <file>          # views text, use space bar to browse and q to text
 less <file>          # more versatile text viewer than 'more'
@@ -81,7 +78,7 @@ less <file>          # more versatile text viewer than 'more'
 cat <file> <output>  # concatenates files and prints content to standard output
 head -<number> <
 ```
-### Handy Shortcuts
+## Handy Shortcuts
 
 * Using the up arrow and down arrow will scroll through command history
 * `history` shows all commands you have used recently
@@ -96,7 +93,7 @@ head -<number> <
     ctrl+y # paste content that was cut by ctrl+w or ctrl+k
     ```
 
-### Unix Help
+## Unix Help
 
 ```bash
 man <something> # general help
@@ -104,7 +101,7 @@ man wc          # manual on program 'word count' wc
 wc --help       # short help on wc
 soap -h         # for less standard programs
 ```
-### Useful Unix Commands
+## Useful Unix Commands
 
 
 
