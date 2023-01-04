@@ -4,10 +4,13 @@
     * [Notes](#notes)
     * [Orientation](#orientation)
     * [Files and Directories](#files-and-directories)
+    * [Text Viewing](#text-viewing)
     * [Handy Shortcuts](#handy-shortcuts)
     * [Unix Help](#unix-help)
+    * [Useful Unix Commands](#useful-unix-commands)
 * [Finding Things](#finding-things)
-*
+* [Permissions and Ownership](#permissions-and-ownership)
+* 
 
 ## Basics
 
@@ -42,10 +45,17 @@ ls ~          # list the top level files and directories of your home directory
 ls .          # list the files and directories in the directory you are currently in
 du -sch ~/*   # calculate the file sizes in your home
 ```
-#### Viewing file information, user, and host:
+#### Viewing information: file, user, host, space, memory, etc:
 ```bash
-stat <file-name> # Last modification time stamps, permissions, and size of a file
-hostname         # shows on which machine you are (same as "echo $HOSTNAME")
+stat <file-name>       # Last modification time stamps, permissions, and size of a file
+hostname               # shows on which machine you are (same as "echo $HOSTNAME")
+df                     # disk space
+free -g                # memory info in Megabytes
+uname -a               # shows tech info about machine
+/sbin/ifconfig         # give IP and other network info
+du -sh                 # displays disk space usage of current directory
+du -sh *               #displays disk space usage of individual files/directories
+du -s * | sort -nr     # shows disk space used by different directories/files sorted by size
 ```
 
 ### Files and Directories
@@ -94,6 +104,9 @@ man wc          # manual on program 'word count' wc
 wc --help       # short help on wc
 soap -h         # for less standard programs
 ```
+### Useful Unix Commands
+
+```bash
 
 For more on universally available Linux commands with detailed examples and explanations: http://www.linuxconfig.org/linux-commands
 
