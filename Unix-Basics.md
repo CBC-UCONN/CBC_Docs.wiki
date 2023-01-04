@@ -4,6 +4,7 @@
 * [Orientation](#orientation)
 * [Files and Directories](#files-and-directories)
 * [Text Viewing](#text-viewing)
+* [File Manipulation](#file-manipulation)
 * [Handy Shortcuts](#handy-shortcuts)
 * [Unix Help](#unix-help)
 * [Useful Unix Commands](#useful-unix-commands)
@@ -76,8 +77,14 @@ less <file>          # more versatile text viewer than 'more'
                      # / find forward
                      # ? find backwards
 cat <file> <output>  # concatenates files and prints content to standard output
-head -<number> <
+head -<number> <file> # prints first lines of a file
+tail -<number> <file> # prints last lines of a file
 ```
+
+## File Manipulation
+```bash
+cat <file1> <file2> <file.out> # concatenate files in output file
+paste <file1> <file 2> <paste.out> #
 ## Handy Shortcuts
 
 * Using the up arrow and down arrow will scroll through command history
