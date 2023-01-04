@@ -2,9 +2,7 @@
 
 This site serves to organize some of the documentation we create for users of the UConn Computational Biology Core and the Xanadu computer cluster. You can also access this documentation through our [website](https://bioinformatics.uconn.edu/). 
 
-## Xanadu HPC Information
-
-## SLURM Resources
+## HPC and SLURM Resources
 
 - [ Understanding the Xanadu Cluster ]
 - [ Requesting resource allocations in SLURM ](Requesting-resource-allocations-in-SLURM)
