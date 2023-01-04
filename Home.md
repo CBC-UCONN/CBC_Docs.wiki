@@ -6,6 +6,7 @@ This site serves to organize some of the documentation we create for users of th
 
 ## SLURM Resources
 
+- [ Understanding the Xanadu Cluster ]
 - [ Requesting resource allocations in SLURM ](Requesting-resource-allocations-in-SLURM)
 - [ Using job arrays in SLURM ](https://github.com/CBC-UCONN/CBC_Docs/wiki/Job-arrays-on-Xanadu)
 - [ Monitoring cluster usage ](https://github.com/CBC-UCONN/CBC_Docs/wiki/Monitoring-cluster-usage)
