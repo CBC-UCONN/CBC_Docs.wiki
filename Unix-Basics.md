@@ -85,6 +85,7 @@ tail -<number> <file> # prints last lines of a file
 ```bash
 cat <file1> <file2> <file.out> # concatenate files in output file
 paste <file1> <file 2> <paste.out> #
+```
 ## Handy Shortcuts
 
 * Using the up arrow and down arrow will scroll through command history
