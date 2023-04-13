@@ -20,7 +20,7 @@
 
 ## How do I transfer data to and from Xanadu?
 
-- We have a whole tutorial section devoted to this on our [website](https://bioinformatics.uconn.edu/resources-and-events/tutorials-2/)!
+- We have a whole tutorial section devoted to this on our [website](https://github.com/CBC-UCONN/CBC_Docs/wiki/File-Transfer)!
 
 ## I'm running out of space! What should I do?
 
