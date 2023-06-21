@@ -8,34 +8,34 @@ The general approach is to use a piece of software provided by the VS Code devel
 
 We're just getting this all sorted out, so these recommendations may be updated. If you have any suggestions or run into problems, please let us know!
 
-  1. Log in to Xanadu, download the VS Code command line interface (cli) and decompress it. 
+1. Log in to Xanadu, download the VS Code command line interface (cli) and decompress it. 
 
-  ```bash
-  curl -Lk 'https://code.visualstudio.com/sha/download?build=stable&os=cli-alpine-x64' --output vscode_cli.tar.gz
-  tar -xf vscode_cli.tar.gz
-  ```
+	```bash
+	curl -Lk 'https://code.visualstudio.com/sha/download?build=stable&os=cli-alpine-x64' --output vscode_cli.tar.gz
+	tar -xf vscode_cli.tar.gz
+	```
 
-  You should now have an executable called `code`. You will use this every time you want to set up a server, so keep this somewhere handy. 
+	You should now have an executable called `code`. You will use this every time you want to set up a server, so keep this somewhere handy. 
 
-  2. Begin an interactive session, for example:
+2. Begin an interactive session, for example:
 
-  ```bash
-  srun -c 4 --mem=10G -p general --qos=general --pty bash
-  ```
+```bash
+srun -c 4 --mem=10G -p general --qos=general --pty bash
+```
 
-  If you're just editing code, a couple of processors and a few G of memory should be enough. If you plan on doing something more intense, request resources accordingly. 
+If you're just editing code, a couple of processors and a few G of memory should be enough. If you plan on doing something more intense, request resources accordingly. 
 
 
-  3. Inside the interactive session, navigate to the directory you want to work in (not 100% necessary, but will save a step later) and start the cli. I want to work on my bokoblin genome assembly, in `~/cbc_projects/bokoblin_genome` and I'm keeping the VS Code cli here `~/bin/vscode_cli/code` so I'll do the following to set up the server and the tunnel: 
+3. Inside the interactive session, navigate to the directory you want to work in (not 100% necessary, but will save a step later) and start the cli. I want to work on my bokoblin genome assembly, in `~/cbc_projects/bokoblin_genome` and I'm keeping the VS Code cli here `~/bin/vscode_cli/code` so I'll do the following to set up the server and the tunnel: 
 
-  ```bash
-  cd ~/cbc_projects/bokoblin_genome
-  ~/bin/vscode_cli/code tunnel
-  ```
+```bash
+cd ~/cbc_projects/bokoblin_genome
+~/bin/vscode_cli/code tunnel
+```
 
-  4. The program will now ask you to visit a github URL and enter a code it provides to confirm you want to connect. Then it will give you a URL you can visit, which will open VS Code in a web browser, and at that point you're done. You can start editing. 
+4. The program will now ask you to visit a github URL and enter a code it provides to confirm you want to connect. Then it will give you a URL you can visit, which will open VS Code in a web browser, and at that point you're done. You can start editing. 
 
-  5. When you are done working, kill the VS Code server program, and close your interactive session. 
+5. When you are done working, kill the VS Code server program, and close your interactive session. 
 
 If you want to work in the VS Code desktop app, you can do that as well. You will need to install the [`Remote Development Extension Pack`](https://code.visualstudio.com/docs/remote/remote-overview). After that, you can connect by clicking the blue `><` button in the lower left part of the VS Code window and selecting "Connect to Tunnel", and connecting to the tunnel you've created. 
 
