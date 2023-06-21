@@ -26,3 +26,9 @@ This site serves to organize some of the documentation we create for users of th
 
 - [ Geneious ](https://github.com/CBC-UCONN/CBC_Docs/wiki/Geneious)
 - [ IPA ](https://github.com/CBC-UCONN/CBC_Docs/wiki/IPA)
+
+## Connecting development environments to Xanadu
+
+- [Visual Studio Code](https://github.com/CBC-UCONN/CBC_Docs/wiki/VS-Code-on-Xanadu)
+- [RStudio (coming soon!)]()
+- [Jupyter notebooks (coming soon!)]()
