@@ -88,7 +88,7 @@ The `-t 12` indicates you want to use 12 cores. If you don't specify `-N 1`, the
 
 ### The number of cores
 
-`-c`: The number of _cores_ (a.k.a. threads or CPUs) you are requesting. This number is likely to change for every job you submit. If you wanted to run `bwa` with 12 cores as above, you would specify `-c 12`. If you fail to specify `-c 12`, then even though you tell `bwa` to use 12 cores, it won't be able to. If you specify `-c 12` but fail to give `bwa` the option `-t 12` then `bwa` will only use 1 core and 11 will sit idle. 
+`-c`: The number of _cores_ you are requesting (for our purposes cores and threads are the same thing). This is the number of parallel processes that are going to be run during your job. This number is likely to change for every job you submit. Some programs can use multiple cores simultaneously, and sometimes you may want to run a program multiple times in parallel (using GNU parallel, for example). An example of a program that can use multiple cores is the aligner `boa`. If you wanted to run `bwa` with 12 cores (or threads) as above, you would specify `-c 12`. If you fail to specify `-c 12`, then even though you tell `bwa` to use 12 cores, it won't be able to. If you specify `-c 12` in your SLURM header but fail to tell `bwa` to use 12 cores by using the flag `-t 12` in the `bwa` command line then `bwa` will only use 1 core and 11 will sit idle. 
 
 It is critically important that when using multithreaded software, you tell **both** SLURM and the software how many cores to use. 
 
