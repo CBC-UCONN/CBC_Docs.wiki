@@ -130,7 +130,7 @@ Many Xanadu users will be able to save space by following these guidelines:
 		# x extracts
 	```
 
-	Once you've created `oldproject.tar.gz` you can transfer it to an archival filesystem and remove it from your home or lab directory. There are two archival directories (similar to the home and lab directories): `/linuxshare/users` and `/linuxshare/projects`. Once you have been granted a space there, you should use `rsync` to copy the data. `rsync` is a robust way of transferring data that can be restarted if it is interrupted and checks the integrity of a file after transfer, making it superior to `cp` and `mv`(which you should _never_ use to move data to archive space). 
+	Once you've created `oldproject.tar.gz` you can transfer it to an archival filesystem and remove it from your home or lab directory. There are two archival directories (similar to the home and lab directories): `/archive/users` and `/archive/projects`. Once you have been granted a space there, you should use `rsync` to copy the data. `rsync` is a robust way of transferring data that can be restarted if it is interrupted and checks the integrity of a file after transfer, making it superior to `cp` and `mv`(which you should _never_ use to move data to archive space). 
 
 	```bash
 	# to copy the data:
