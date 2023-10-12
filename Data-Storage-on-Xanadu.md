@@ -6,7 +6,6 @@
        - [Keep files compressed.](#Keep-files-compressed)
        - [Delete unneeded files.](#Delete-unneeded-files)
        - [Remove old data from Xanadu.](#Remove-old-data-from-Xanadu)
-           - _A note:_ The archive storage (all directories located within /archive) remain accessible and available for read/write access. The UCH HPC team (Xanadu) is asking users to minimize excessive writes to this location while upgrades to accommodate data storage needs are underway. These updates are expected to be in place by the end of September. In the meantime, if you need additional storage in project or lab directories, please reach out directly to [cbcsupport@uconn.edu](mailto:cbcsupport@uconn.edu).
        - [Create symbolic links instead of duplicating files](#Create-symbolic-links-instead-of-duplicating-files)
 4.    [ How do I know how much space I'm using anyway? ](#How-do-I-know-how-much-space-Im-using-anyway)
 
