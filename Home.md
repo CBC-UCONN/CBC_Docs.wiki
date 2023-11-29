@@ -32,4 +32,4 @@ This site serves to organize some of the documentation we create for users of th
 
 - [Visual Studio Code](https://github.com/CBC-UCONN/CBC_Docs/wiki/VS-Code-on-Xanadu)
 - [RStudio](https://github.com/CBC-UCONN/FAQ/wiki/How-to-run-R-studio-off-the-Xanadu-cluster%3F)
-- [Jupyter notebooks (coming soon!)]()
+- [Jupyter notebooks](https://github.com/CBC-UCONN/FAQ/wiki/How-to-Run-Jupyter-notebook-off-Xanadu-cluster%3F)
