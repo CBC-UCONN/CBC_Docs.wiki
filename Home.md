@@ -31,5 +31,5 @@ This site serves to organize some of the documentation we create for users of th
 ## Connecting development environments to Xanadu
 
 - [Visual Studio Code](https://github.com/CBC-UCONN/CBC_Docs/wiki/VS-Code-on-Xanadu)
-- [RStudio (coming soon!)]()
+- [RStudio](https://github.com/CBC-UCONN/FAQ/wiki/How-to-run-R-studio-off-the-Xanadu-cluster%3F)
 - [Jupyter notebooks (coming soon!)]()
