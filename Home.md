@@ -8,6 +8,7 @@ This site serves to organize some of the documentation we create for users of th
 - [ Requesting resource allocations in SLURM ](/Requesting-resource-allocations-in-SLURM.md)
 - [ Using job arrays in SLURM ](https://github.com/CBC-UCONN/CBC_Docs/wiki/Job-arrays-on-Xanadu)
 - [ Monitoring cluster usage ](https://github.com/CBC-UCONN/CBC_Docs/wiki/Monitoring-cluster-usage)
+- [ Random HPC and Bioinformatics Tips ](https://github.com/CBC-UCONN/CBC_Docs/wiki/Random-Tips)
 
 ## UNIX and R
 
