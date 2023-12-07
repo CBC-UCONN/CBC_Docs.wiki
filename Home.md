@@ -5,10 +5,11 @@ This site serves to organize some of the documentation we create for users of th
 ## HPC and SLURM Resources
 - [ Introduction to the Xanadu Cluster - Video Series ](Intro-to-Xanadu-Videos)
 - [ Understanding the Xanadu Cluster ]
-- [ Requesting resource allocations in SLURM ](/Requesting-resource-allocations-in-SLURM.md)
+- [ Requesting resource allocations in SLURM ](https://github.com/CBC-UCONN/CBC_Docs/wiki/Requesting-resource-allocations-in-SLURM)
 - [ Using job arrays in SLURM ](https://github.com/CBC-UCONN/CBC_Docs/wiki/Job-arrays-on-Xanadu)
 - [ Monitoring cluster usage ](https://github.com/CBC-UCONN/CBC_Docs/wiki/Monitoring-cluster-usage)
 - [ Random HPC and Bioinformatics Tips ](https://github.com/CBC-UCONN/CBC_Docs/wiki/Random-Tips)
+- [ So you want to use a GPU on Xanadu... ](https://github.com/CBC-UCONN/CBC_Docs/wiki/xanadu-gpu-usage)
 
 ## UNIX and R
 
