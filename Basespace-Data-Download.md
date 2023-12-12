@@ -130,6 +130,8 @@ done
 
 cd ~
 basemount --unmount basespace
+
+rm -r /scratch/jurassic
 ```
 
 Run the script in the directory you would like the files copied to:
