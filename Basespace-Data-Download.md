@@ -62,7 +62,7 @@ It will give the following output:
 8.  Copy fastq.gz files from the `$PROJECT_NAME` directory to local directory. In this example `$PROJECT_NAME` is `dinosaur`:
 
     ```bash
-    cd basespace/Projects/dinosaur/Samples/
+    cd basespace/Projects/${PROJECT_NAME}/Samples/
     sample_list=$(ls)
     for each in $sample_list
     > do
