@@ -44,8 +44,7 @@ Data may be downloaded at command line interface (be sure to use an interactive 
 
 5.   Mount basespace directory:
 
-    ```bash
-
+    ```{bash}
     basemount basespace
     ```
 
