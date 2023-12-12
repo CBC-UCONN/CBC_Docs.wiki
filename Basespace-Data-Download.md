@@ -44,7 +44,7 @@ Data may be downloaded at command line interface (be sure to use an interactive 
 
 5.   Mount basespace directory:
 
-    ```{bash}
+    ```
     basemount basespace
     ```
 
@@ -89,7 +89,7 @@ Once this is completed, check to ensure transfer.
 
 Use a text editor:
 
-```bash
+```
 nano basespace_download.sh
 ```
 
