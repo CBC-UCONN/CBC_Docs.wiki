@@ -127,9 +127,9 @@ do
     cp $each/Files/*.fastq* /path/to/dataFinalLocation/PROJECT_NAME/$each/
 done
 
-cd ~
+cd /scratch/jurassic
 basemount --unmount basespace
-
+cd ..
 rm -r /scratch/jurassic
 ```
 
