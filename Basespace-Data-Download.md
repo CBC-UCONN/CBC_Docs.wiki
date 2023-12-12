@@ -22,12 +22,18 @@ Data may be downloaded at command line interface (be sure to use an interactive 
     srun --pty -p general --qos=general --mem=2G bash
     ```
 
-3.  Create the following two directories in the directory where you would like to copy the data from basespace. If destination is not home, replace `~` with `/path/to/directory`
+3.  Create the following two directories in the directory where you would like to copy the data from basespace. The best way would be to download data in `/scratch` and then move the data to the location of your choice (/path/to/dataFinalLocation/).
 
     ```bash 
+    # Create a main data directory (preferably by your userid, e.g. here we are using jurassic)
+    mkdir -p jurassic
+    
+    # navigate inside the directory
+    cd jurassic
+
     mkdir basespace   #(you will be able to see contents of your basespace account in this directory)
 
-    mkdir dinosaur    #(replace dinosaur with your project name)
+    mkdir -p /path/to/dataFinalLocation/dinosaur    #(replace dinosaur with your project name)
     ```
 
 4.  Check available modules with `module avail` and look for basemount. Load the most recent basemount module:
@@ -36,10 +42,9 @@ Data may be downloaded at command line interface (be sure to use an interactive 
     module load basemount/0.13.3.1573
     ```
 
-5.  Change permissions to allow mount and unmount of basespace directory:
+5.   Mount basespace directory:
 
     ```bash
-    chmod 777 ~
 
     basemount basespace
     ```
@@ -52,7 +57,7 @@ It will give the following output:
 
 6.  Copy the URL from your output shown in the example in the red box and paste in browser. (Do not copy from the above example, copy from your output)! This will open up the Basespace login window. Log in using your credentials and that will authenticate the connection. It may not ask for authentication in future sessions. 
 
-7.  Your datasets (fast.gz files) are now available in `basespace/Projects/$PROJECT_NAME/Samples/$SAMPLE_NAME/Files/`
+7.  Your datasets (fast.gz files) are now available in `basespace/Projects/$PROJECT_NAME/Samples/$SAMPLE_NAME/Files/` (most likely).
 
 
 8.  Copy fastq.gz files from the `$PROJECT_NAME` directory to local directory. In this example `$PROJECT_NAME` is `dinosaur`:
@@ -62,10 +67,10 @@ It will give the following output:
     sample_list=$(ls)
     for each in $sample_list
     > do
-    > mkdir ~/dinosaur/$each
-    > cp $each/Files/*.fastq* ~/dinosaur/$each/
+    > mkdir /path/to/dataFinalLocation/dinosaur/$each
+    > cp $each/Files/*.fastq* /path/to/dataFinalLocation/dinosaur/$each/
     > done
-    cd ~
+    cd /scratch/jurassic
     ```
 Once this is completed, check to ensure transfer.
 
@@ -73,8 +78,13 @@ Once this is completed, check to ensure transfer.
     
     ```bash
     basemount --unmount basespace
-    chmod 700 ~ #only if you are downloading in your home directory
+    
     ```
+10. Remove your directory in scratch.
+   
+   ```
+      rm -r /scratch/jurassic
+   ```
     
 ### Download Data with a Script
 
@@ -100,7 +110,13 @@ Then modify the following code to use as your own script:
 
 module load basemount/0.13.3.1573
 
-PROJECT_NAME=$<your project name>
+mkdir /scratch/jurassic
+cd /scratch/jurassic
+
+PROJECT_NAME=$<your project name>. # provided by sequencing facility
+
+mkdir -p /path/to/dataFinalLocation/PROJECT_NAME
+
 mkdir -p basespace
 
 basemount basespace
@@ -108,13 +124,12 @@ cd basespace/Projects/$PROJECT_NAME/
 sample_list=$(ls)
 for each in $sample_list
 do
-    mkdir ~/$PROJECT_NAME/$each
-    cp $each/Files/*.fastq* ~/$PROJECT_NAME/$each/
+    mkdir /path/to/dataFinalLocation/PROJECT_NAME/$each
+    cp $each/Files/*.fastq* /path/to/dataFinalLocation/PROJECT_NAME/$each/
 done
 
 cd ~
 basemount --unmount basespace
-chmod 700 ~
 ```
 
 Run the script in the directory you would like the files copied to:
