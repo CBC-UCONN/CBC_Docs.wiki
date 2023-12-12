@@ -33,7 +33,7 @@ Data may be downloaded at command line interface (be sure to use an interactive 
 
     mkdir basespace   #(you will be able to see contents of your basespace account in this directory)
 
-    mkdir -p /path/to/dataFinalLocation/dinosaur    #(replace it with your path and project name)
+    mkdir -p /path/to/dataFinalLocation/dinosaur    #(replace it with your path and project name for the final location of your data)
     ```
 
 4.  Check available modules with `module avail` and look for basemount. Load the most recent basemount module:
