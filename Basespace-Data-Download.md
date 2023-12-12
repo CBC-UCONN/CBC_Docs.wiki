@@ -26,14 +26,14 @@ Data may be downloaded at command line interface (be sure to use an interactive 
 
     ```bash 
     # Create a main data directory (preferably by your userid, e.g. here we are using jurassic)
-    mkdir -p jurassic
+    mkdir -p /scratch/jurassic
     
     # navigate inside the directory
-    cd jurassic
+    cd /scratch/jurassic
 
     mkdir basespace   #(you will be able to see contents of your basespace account in this directory)
 
-    mkdir -p /path/to/dataFinalLocation/dinosaur    #(replace dinosaur with your project name)
+    mkdir -p /path/to/dataFinalLocation/dinosaur    #(replace it with your path and project name)
     ```
 
 4.  Check available modules with `module avail` and look for basemount. Load the most recent basemount module:
