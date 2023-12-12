@@ -114,17 +114,17 @@ cd /scratch/jurassic
 
 PROJECT_NAME=$<your project name>. # provided by sequencing facility
 
-mkdir -p /path/to/dataFinalLocation/PROJECT_NAME
+mkdir -p /path/to/dataFinalLocation/${PROJECT_NAME}
 
 mkdir -p basespace
 
 basemount basespace
-cd basespace/Projects/$PROJECT_NAME/
+cd basespace/Projects/${PROJECT_NAME}/
 sample_list=$(ls)
 for each in $sample_list
 do
-    mkdir /path/to/dataFinalLocation/PROJECT_NAME/$each
-    cp $each/Files/*.fastq* /path/to/dataFinalLocation/PROJECT_NAME/$each/
+    mkdir /path/to/dataFinalLocation/${PROJECT_NAME}/$each
+    cp $each/Files/*.fastq* /path/to/dataFinalLocation/${PROJECT_NAME}/$each/
 done
 
 cd /scratch/jurassic
