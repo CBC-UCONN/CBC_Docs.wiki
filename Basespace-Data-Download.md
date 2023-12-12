@@ -31,9 +31,9 @@ Data may be downloaded at command line interface (be sure to use an interactive 
     # navigate inside the directory
     cd /scratch/jurassic
 
-    mkdir basespace   #(you will be able to see contents of your basespace account in this directory)
+    mkdir basespace   #(you will be able to see contents of your basespace account in this directory after mounting (4))
 
-    mkdir -p /path/to/dataFinalLocation/dinosaur    #(replace it with your path and project name for the final location of your data)
+    mkdir -p /path/to/dataFinalLocation/dinosaur    #(replace it with your project name and  path for the final location of your data)
     ```
 
 4.  Check available modules with `module avail` and look for basemount. Load the most recent basemount module:
