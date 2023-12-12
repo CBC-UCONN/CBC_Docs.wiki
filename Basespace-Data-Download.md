@@ -38,7 +38,7 @@ Data may be downloaded at command line interface (be sure to use an interactive 
 
 4.  Check available modules with `module avail` and look for basemount. Load the most recent basemount module:
 
-    ```bash
+    ```
     module load basemount/0.13.3.1573
     ```
 
