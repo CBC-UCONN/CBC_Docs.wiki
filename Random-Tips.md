@@ -66,5 +66,5 @@ This causes `.bashrc` to be sourced in interactive sessions.
 
 Once you've created and edited these files, start a new session to make sure your changes have taken effect. 
 
-For more details on the variables and syntax of the prompt format, check [this website](https://phoenixnap.com/kb/change-bash-prompt-linux)
+For more details on the available variables and syntax of the prompt format, check [this website](https://phoenixnap.com/kb/change-bash-prompt-linux)
 
