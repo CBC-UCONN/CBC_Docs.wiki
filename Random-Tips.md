@@ -2,7 +2,7 @@
 1. [Running batch job on the cluster without writing a script](#-Running-batch-job-on-the-cluster-without-writing-a-script)
 2. [Customizing your prompt](#-How-to-customize-your-bash-prompt)
 
-### Running batch job on the cluster without writing a script.
+## Running batch job on the cluster without writing a script.
 Occasionally one might want to execute a simple command like `mv` `cp`  or anything simple.  So without creating a batch script you can run it on the go using `--wrap`  flag.
 ```{Shell}
 # e.g to copy a directory from source to destination
@@ -22,11 +22,14 @@ sbatch -p general \
 ```
 **CONS:**  There will be no record of the command that is executed, once the job finishes
 
-### How to customize your bash prompt
+## How to customize your bash prompt
 
 The prompt is where you enter commands in BASH. 
 
 By default it will probably look like this:
 
 ![image](images/plain_prompt.jpg)
-[]
+
+But you can change it to suit your needs, or just for fun. For example, this prompt has the format `[ username@hostname ] ~ [ current working directory ]`
+
+![image](images/prompt_2.jpg)
