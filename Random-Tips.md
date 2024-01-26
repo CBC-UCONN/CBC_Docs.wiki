@@ -33,3 +33,15 @@ By default it will probably look like this:
 But you can change it to suit your needs, or just for fun. For example, this prompt has the format `[ username@hostname ] ~ [ current working directory ]`
 
 ![image](images/prompt_2.jpg)
+
+This is particularly useful when you have multiple terminal windows open because it can help keep you oriented to where you're working. In the above case, `hpc-ext-2` is one of our five external login nodes and `~` indicates the user's home directory. You will know at a glance that you shouldn't use this terminal for any serious computing. 
+
+If you start an interactive session, you'll see something like this:
+
+![image](images/prompt_3.jpg)
+
+`xanadu-22` is one of our compute nodes. Again, at a glance you'll know you can do serious work in this terminal, or that you should close it if you're not using it to free up resources. If utility is not your thing, you can opt for silliness, as the entire set of unicode characters is available:
+
+![image](images/prompt_4.jpg)
+
+You can accomplish this by making edits to two configuration files that live in your home directory, `.bashrc` and `.bash_profile`
