@@ -44,4 +44,25 @@ If you start an interactive session, you'll see something like this:
 
 ![image](images/prompt_4.jpg)
 
-You can accomplish this by making edits to two configuration files that live in your home directory, `.bashrc` and `.bash_profile`
+You can accomplish this by making edits to two configuration files that live in your home directory, `.bashrc` and `.bash_profile`. Because these files begin with a `.` they are hidden from the normal directory listing. You can see if you already have them by typing `ls -a` to list ALL files. If you don't, you can create them by: 
+
+`touch .bashrc .bash_profile`
+
+To create a custom prompt, you simply need to set an environment variable called `PS1`. This variable is read by the shell as the prompt configuration. To get the prompt above, add the following line to `.bashrc`:
+
+```
+PS1="\[\033[01;32m\][ \u@\h ]\[\033[37m\] : \[\033[01;36m\][ \W ] \[\033[01;37m\]\$\[\033[00m\] "
+```
+
+This will change the prompt on login shells, but not in interactive sessions, so we also need to add the following lines to `.bash_profile`
+
+```
+if [ -f $HOME/.bashrc ]; then
+        source $HOME/.bashrc
+fi
+```
+
+This causes `.bashrc` to be sourced in interactive sessions. 
+
+For more details on the variables and syntax of the prompt format, check [this website](https://phoenixnap.com/kb/change-bash-prompt-linux)
+
