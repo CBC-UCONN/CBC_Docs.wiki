@@ -12,11 +12,9 @@ This site serves to organize some of the documentation we create for users of th
 - [ So you want to use a GPU on Xanadu... ](https://github.com/CBC-UCONN/CBC_Docs/wiki/xanadu-gpu-usage)
 
 ## Software
-
-- [ Unix Basics ](https://github.com/CBC-UCONN/CBC_Docs/wiki/Unix-Basics)
-- [ Unix Examples ]
-- [ Vim Editor ]
-- [ Introduction to R ]
+- [ The module system ]
+- [ Software containers ]
+- [ Compiling your own software ]
 
 ### Connecting development environments to Xanadu
 
@@ -35,3 +33,9 @@ This site serves to organize some of the documentation we create for users of th
 - [ Geneious ](https://github.com/CBC-UCONN/CBC_Docs/wiki/Geneious)
 - [ IPA ](https://github.com/CBC-UCONN/CBC_Docs/wiki/IPA)
 
+## Basic Bioinformatics Stuff
+
+- [ Unix Basics ](https://github.com/CBC-UCONN/CBC_Docs/wiki/Unix-Basics)
+- [ Unix Examples ]
+- [ Vim Editor ]
+- [ Introduction to R ]
