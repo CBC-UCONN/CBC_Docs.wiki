@@ -11,12 +11,18 @@ This site serves to organize some of the documentation we create for users of th
 - [ Random HPC and Bioinformatics Tips ](https://github.com/CBC-UCONN/CBC_Docs/wiki/Random-Tips)
 - [ So you want to use a GPU on Xanadu... ](https://github.com/CBC-UCONN/CBC_Docs/wiki/xanadu-gpu-usage)
 
-## UNIX and R
+## Software
 
 - [ Unix Basics ](https://github.com/CBC-UCONN/CBC_Docs/wiki/Unix-Basics)
 - [ Unix Examples ]
 - [ Vim Editor ]
 - [ Introduction to R ]
+
+### Connecting development environments to Xanadu
+
+- [Visual Studio Code](https://github.com/CBC-UCONN/CBC_Docs/wiki/VS-Code-on-Xanadu)
+- [RStudio](https://github.com/CBC-UCONN/FAQ/wiki/How-to-run-R-studio-off-the-Xanadu-cluster%3F)
+- [Jupyter notebooks](https://github.com/CBC-UCONN/FAQ/wiki/How-to-Run-Jupyter-notebook-off-Xanadu-cluster%3F)
 
 ## Data Management and Transfer:
 
@@ -29,8 +35,3 @@ This site serves to organize some of the documentation we create for users of th
 - [ Geneious ](https://github.com/CBC-UCONN/CBC_Docs/wiki/Geneious)
 - [ IPA ](https://github.com/CBC-UCONN/CBC_Docs/wiki/IPA)
 
-## Connecting development environments to Xanadu
-
-- [Visual Studio Code](https://github.com/CBC-UCONN/CBC_Docs/wiki/VS-Code-on-Xanadu)
-- [RStudio](https://github.com/CBC-UCONN/FAQ/wiki/How-to-run-R-studio-off-the-Xanadu-cluster%3F)
-- [Jupyter notebooks](https://github.com/CBC-UCONN/FAQ/wiki/How-to-Run-Jupyter-notebook-off-Xanadu-cluster%3F)
