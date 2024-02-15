@@ -45,6 +45,11 @@ This site serves to organize some of the documentation we create for users of th
 - [ Geneious ](https://github.com/CBC-UCONN/CBC_Docs/wiki/Geneious)
 - [ IPA ](https://github.com/CBC-UCONN/CBC_Docs/wiki/IPA)
 
+## CBC Data analysis tutorials
+
+- [ Genome assembly ]
+- [ Genome annotation ]
+
 ## Basic Bioinformatics Stuff
 
 - [ Unix Basics ](https://github.com/CBC-UCONN/CBC_Docs/wiki/Unix-Basics)
