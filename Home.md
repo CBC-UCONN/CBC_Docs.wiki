@@ -47,8 +47,13 @@ This site serves to organize some of the documentation we create for users of th
 
 ## CBC Data analysis tutorials
 
-- [ Genome assembly ]
-- [ Genome annotation ]
+- [ Genome assembly ](https://github.com/CBC-UCONN/Genome_Assembly)
+- [ Genome annotation ](https://github.com/CBC-UCONN/Structural-Annotation)
+- [ Variant Calling ](https://github.com/CBC-UCONN/Variant-Calling)
+- [ RADseq ](https://github.com/CBC-UCONN/RADseq_tutorial_grayling)
+- [ RNA-seq (Non-model) ](https://github.com/CBC-UCONN/RNAseq_nonmodel)
+- [ RNA-seq with reference genome and annotation ](https://github.com/CBC-UCONN/RNA-seq-with-reference-genome-and-annotation)
+
 
 ## Basic Bioinformatics Stuff
 
