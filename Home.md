@@ -7,7 +7,7 @@ This site serves to organize some of the documentation we create for users of th
 ### The Xanadu Cluster
 
 - [ Introduction to the Xanadu Cluster - Video Series ](Intro-to-Xanadu-Videos)
-- [ Understanding the Xanadu Cluster ]
+- [ Understanding the Xanadu Cluster ](https://github.com/CBC-UCONN/CBC_Docs/wiki/Understanding-Xanadu)
 - [ So you want to use a GPU on Xanadu... ](https://github.com/CBC-UCONN/CBC_Docs/wiki/xanadu-gpu-usage)
 
 ### The Mantis Cluster
