@@ -53,6 +53,7 @@ This site serves to organize some of the documentation we create for users of th
 - [ RADseq ](https://github.com/CBC-UCONN/RADseq_tutorial_grayling)
 - [ RNA-seq (Non-model) ](https://github.com/CBC-UCONN/RNAseq_nonmodel)
 - [ RNA-seq with reference genome and annotation ](https://github.com/CBC-UCONN/RNA-seq-with-reference-genome-and-annotation)
+- [ Genome Size Estimation ]([Estimate genome size with k-mer based analysis of short read data (Jellyfish/R/GenomeScope)](https://github.com/CBC-UCONN/genome_size_estimation))
 
 
 ## Basic Bioinformatics Stuff
