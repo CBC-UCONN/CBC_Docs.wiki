@@ -23,7 +23,7 @@ Geneious is a software package which allows you to run many common bioinformatic
 
  ### How to Obtain Access and Download Geneious
  
-1. Request an account [here](https://bioinformatics.uconn.edu/contact-us/) by selecting "CAM Account Request (Geneious, IPA)"
+1. Request an account [here](https://health.uconn.edu/high-performance-computing/contact/) by selecting HPC account
  
 2. Once the request has been approved, connect to the UCHC VPN using Pulse Secure:   
  
