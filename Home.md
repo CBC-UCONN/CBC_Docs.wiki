@@ -11,6 +11,7 @@ This site serves to organize some of the documentation we create for users of th
 - [ So you want to use a GPU on Xanadu... ](https://github.com/CBC-UCONN/CBC_Docs/wiki/xanadu-gpu-usage)
 
 ### The Mantis Cluster
+- [Welcome to Mantis Cluster](https://github.com/CBC-UCONN/CBC_Docs/wiki/The-Mantis-Cluster)
 
 ### General HPC/Slurm guidance for UCHC clusters
 
