@@ -1,6 +1,9 @@
 # Welcome to the Mantis Cluster
 
 The UCHC HPC team is excited to introduce the Mantis cluster, our latest high-performance computing resource. As we continue to enhance and optimize its capabilities, we invite our users to explore its features and functionalities during this beta stage. The Mantis cluster is designed to address and overcome limitations related to the older CentOS operating system, SLURM, and other issues previously encountered on the Xanadu cluster.
+
+**Note:** Mantis employs SLURM for its resource management and job scheduling. Currently, the resource headers that are utilized in scripts on Xanadu are compatible and can be used directly on Mantis.  
+
 ## How to Access Mantis
 
 ### Requesting Access
