@@ -8,7 +8,7 @@ The UCHC HPC team is excited to introduce the Mantis cluster, our latest high-pe
 
 ### Requesting Access
 
-Access to Mantis is restricted to authorized users. To request an account, please send an email to [cbcsupport@helpspotmail.com](mailto:cbcsupport@helpspotmail.com) with your details and any specific computing needs.
+Access to Mantis is restricted to authorized users. To request an account, please send an email to [cbcsupport@helpspotmail.com](mailto:cbcsupport@helpspotmail.com) with your details (Xanadu UserID).
 
 ### Connecting to Mantis
 
