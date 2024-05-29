@@ -23,9 +23,9 @@ ssh <USERID>@mantis-submit.cam.uchc.edu
 ### Available Software
 
 Mantis currently hosts a selection of the software and modules available on Xanadu. Due to differences in operating environments, not all software compiled on Xanadu may be compatible with Mantis. Users are encouraged to verify and, if necessary, recompile or install required software versions.
-### Conda Environments
+### Conda/R/Python Environments
 
-Users relying on specific conda environments from Xanadu may need to recreate these environments on Mantis. This ensures compatibility and optimal performance of applications and scripts.  
+Users relying on specific environments from Xanadu may need to recreate these environments on Mantis. This ensures compatibility and optimal performance of applications and scripts.  
 
 **Note** Mantis uses SLURM for resource management and job scheduling.  At present, the resource header in the scripts used on Xanadu can be used on Mantis.  
 
