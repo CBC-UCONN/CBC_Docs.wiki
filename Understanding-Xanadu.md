@@ -29,7 +29,7 @@ To obtain an account in Xanadu, you must have a UCH account, also known as a CAM
 
 ### How to reset the password
 
-An interface exists to reset your password [**here**](https://vdusers.cam.uchc.edu/pm/): (or past the following link in the browser window: **https://vdusers.cam.uchc.edu/pm/)** Your CAM credentials will allow you to access this resource.  You will likely be asked to reset your password every 6 months.  If you find that you are unable to login to the terminal,  your password may need a reset.
+An interface exists to reset your password [**here**](https://password.cam.uchc.edu): (or paste the following link in the browser window: **https://password.cam.uchc.edu**) Your CAM credentials will allow you to access this resource.  You will likely be asked to reset your password every 6 months.  If you find that you are unable to login to the terminal,  your password may need a reset. There are some instructions [here](https://health.uconn.edu/high-performance-computing/tutorials/enroll-or-reset-cam-password/)
 
 ### How to access Xanadu
 
