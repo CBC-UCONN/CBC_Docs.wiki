@@ -10,7 +10,7 @@
 
 1. Go to https://www.globus.org/data-transfer and click "Log In" 
 
-2. Select University of Connecticut (or any other appropriate option)
+2. Select University of Connecticut (If UConn is not a viable option for you, you may choose another organization or use one of the alternate methods as described of the Globus Login page.)
 
 3. Log in using your NetID and password (or other institutional information)
 
