@@ -4,6 +4,7 @@
 2.  [Secure Copy (scp)](#secure-copy-scp): Advisable only if the data file size is less than 1GB
 3.  [ncftp Transfer Between Clusters](#ncftp-transfer-between-clusters): Transfer data to Xanadu from an ftps server
 
+
 ## Globus File Transfer: 
 
 ### Globus Installation:
@@ -35,6 +36,10 @@ note: your home directory will follow the path `/home/FCAM/< username >` and lab
 
 
 ## Secure Copy (scp)
+
+Note that we have multiple server options now:
+- `transfer.cam.uchc.edu`: this will accept password authentication or ssh keys. 
+- `transfer.hpc.cam.uchc.edu`: this is actually three load-balanced servers. it will **only** accept ssh key authentication. 
 
 ### Format and compress the data
 
