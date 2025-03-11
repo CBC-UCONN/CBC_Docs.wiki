@@ -39,7 +39,7 @@ note: your home directory will follow the path `/home/FCAM/< username >` and lab
 
 Note that we have multiple server options now:
 - `transfer.cam.uchc.edu`: this will accept password authentication or ssh keys. 
-- `transfer.hpc.cam.uchc.edu`: this is actually three load-balanced servers. it will **only** accept ssh key authentication. 
+- `transfer.hpc.cam.uchc.edu`: this is actually three load-balanced servers. it will **only** accept ssh key authentication and can only be reached through the CAM VPN. 
 
 ### Format and compress the data
 
