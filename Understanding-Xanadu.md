@@ -317,7 +317,7 @@ $ sattach <jobid.stepid>
 
 To start a bash interactive session with memory allocation:
 
-$ srun --partition=general --qos=general --mem=200M --pty bash
+$ salloc --partition=general --qos=general --mem=200M
 
 It is also important to know the free memory available before starting your interactive session using `sinfo -o "%n %e"`:
 
