@@ -309,7 +309,7 @@ When you connect with the cluster using ssh, (to external-submit-node or interna
 
 The first point of contact for a user on the cluster is the head-node/submit-node. Any command that is given at the prompt is executed by the head-node/submit-node. This is not desirable as head-node/submit-node has a range of tasks to perform and its use for computational purpose will slow down its performance.  However, often it is convenient/desired to run some commands on command line rather than running them through a script.  This can be achieved by initiating an "Interactive session" by executing commands on compute-nodes. **How to Start a Interactive Session** Interactive sessions are allowed through internal and external submit nodes. There are no big differences between the internal and external submit nodes except that the external submit node can be reached without using the VPN (explained below). It is also not possible to ssh from the external submit node to other internal servers. Once logged in start an interactive session using `srun` command To start a bash interactive session:
 
-$ srun --partition=general --qos=general --pty bash
+$ salloc --partition=general --qos=general
 
 To reattach to a running interactive session:
 
