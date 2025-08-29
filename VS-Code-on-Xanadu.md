@@ -8,11 +8,12 @@ The general approach is to use a piece of software provided by the VS Code devel
 
 We're just getting this all sorted out, so these recommendations may be updated. If you have any suggestions or run into problems, please let us know!
 
+**NOTE**: Xanadu runs on an old version of CentOS. Versions of VS Code > 1.85.2 will not be able to connect. So be sure to download 1.85.2 (the `curl` command below pulls the 1.85.2 CLI). You can get 1.85.2 for your local machine [here](https://code.visualstudio.com/updates/v1_85) and prevent it from automatically updating with [these instructions](https://code.visualstudio.com/docs/supporting/FAQ#_how-do-i-opt-out-of-vs-code-autoupdates). Alternatively, newer versions of VS Code work fine on the Mantis cluster, which we will be transitioning to in the near future. 
+
 1. Log in to Xanadu, download the VS Code command line interface (cli) and decompress it. 
 
 	```bash
-	curl -Lk 'https://code.visualstudio.com/sha/download?build=stable&os=cli-alpine-x64' --output vscode_cli.tar.gz
-	tar -xf vscode_cli.tar.gz
+	curl -Lk 'https://update.code.visualstudio.com/1.85.2/cli-alpine-x64/stable' --output vscode_cli_1.85.2.tar.gz
 	```
 
 	You should now have an executable called `code`. You will use this every time you want to set up a server, so keep this somewhere handy. 
