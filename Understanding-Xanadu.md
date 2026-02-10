@@ -59,7 +59,8 @@ Once pulse secure is downloaded it can be configured using the instructions belo
 4.  Save
 5.  Connect and login with CAM ID and Passwd
 
-![](https://bioinformatics.uconn.edu/wp-content/uploads/sites/15/2018/06/Screen-Shot-2018-06-05-at-2.54.25-PM-300x122.png)   Once a vpn connection is established, login to internal submit node
+![](https://bioinformatics.uconn.edu/wp-content/uploads/sites/15/2018/06/Screen-Shot-2018-06-05-at-2.54.25-PM-300x122.png)\
+Once a vpn connection is established, login to internal submit node
 
 `$ ssh user\_name@xanadu-submit-int.cam.uchc.edu`
 
@@ -74,8 +75,6 @@ Windows users will need to use an SSH client to connect to the cluster.Install P
 5.  Name your session e.g. Xanadu\_cluster and click save tab to save
 6.  Your session name should appear in saved sessions
 7.  Double click on your session name to connect to server with SSH session
-
-  [![Picture1](http://bioinformatics.uconn.edu/wp-content/uploads/sites/15/2017/02/Picture1-300x169.png)](http://bioinformatics.uconn.edu/wp-content/uploads/sites/15/2017/02/Picture1.png)
 
 ### HPC resources and limits
 
