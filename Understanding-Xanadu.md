@@ -39,7 +39,7 @@ Xanadu has two submit nodes (VM machines) on which a user can login and can acce
 
 The hpc-submit-ext node can be accessed from anywhere and does not require a VPN connection.
 
-` $ssh <user\_name>@xanadu-submit-ext.cam.uchc.edu`
+` $ssh <username>@xanadu-submit-ext.cam.uchc.edu`
 
 #### xanadu-submit-int
 
@@ -62,7 +62,7 @@ Once pulse secure is downloaded it can be configured using the instructions belo
 ![](https://bioinformatics.uconn.edu/wp-content/uploads/sites/15/2018/06/Screen-Shot-2018-06-05-at-2.54.25-PM-300x122.png)\
 Once a vpn connection is established, login to internal submit node
 
-`$ ssh user\_name@xanadu-submit-int.cam.uchc.edu`
+`$ ssh username@xanadu-submit-int.cam.uchc.edu`
 
 #### Connecting to the Cluster using Windows Computer (Putty)
 
