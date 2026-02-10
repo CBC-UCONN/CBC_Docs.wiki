@@ -39,7 +39,7 @@ Xanadu has two submit nodes (VM machines) on which a user can login and can acce
 
 The hpc-submit-ext node can be accessed from anywhere and does not require a VPN connection.
 
-ssh <user\_name>@xanadu-submit-ext.cam.uchc.edu
+` $ssh <user\_name>@xanadu-submit-ext.cam.uchc.edu`
 
 #### xanadu-submit-int
 
@@ -61,7 +61,7 @@ Once pulse secure is downloaded it can be configured using the instructions belo
 
 ![](https://bioinformatics.uconn.edu/wp-content/uploads/sites/15/2018/06/Screen-Shot-2018-06-05-at-2.54.25-PM-300x122.png)   Once a vpn connection is established, login to internal submit node
 
-ssh user\_name@xanadu-submit-int.cam.uchc.edu
+`$ ssh user\_name@xanadu-submit-int.cam.uchc.edu`
 
 #### Connecting to the Cluster using Windows Computer (Putty)
 
@@ -80,198 +80,103 @@ Windows users will need to use an SSH client to connect to the cluster.Install P
 ### HPC resources and limits
 
 Xanadu cluster uses the **Slurm**, which is a highly scalable cluster management and job scheduling system for large and small Linux clusters.  The nodes (individual nodes within the cluster) are divided into groups which are called partitions.  Xanadu has several partitions available: general, xeon, amd and himem. ![](http://bioinformatics.uconn.edu/wp-content/uploads/sites/15/2017/05/Xanadu_partitions-300x264.png) To look up the available partition information you can use 'sinfo -s' which will give you the current list:
-
+```
 $ sinfo -s
-PARTITION AVAIL  TIMELIMIT   NODES(A/I/O/T)  NODELIST
-general\*     up   infinite        35/1/0/34  xanadu-\[01-05,08,10-11,13-28,30-31,33-39,46,50\]
-xeon         up   infinite         10/0/0/10  xanadu-\[01-05,08,10,39,46,50\]
-amd          up   infinite        25/0/0/25  xanadu-\[11,13-28,30-31,33-38\]
-himem       up   infinite          5/1/0/6  xanadu-\[06,40-44\]
-himem2       up   infinite          1/0/0/1  xanadu-07
-mcbstudent    up   infinite          2/0/0/2  xanadu-\[09,47\]
-pacbio        up   infinite          4/0/0/4  xanadu-\[09,17-18,48\]
-gpu           up   infinite          1/0/0/1  xanadu-06
+PARTITION  AVAIL  TIMELIMIT   NODES(A/I/O/T)  NODELIST
+general*      up   infinite        10/1/0/11  xanadu-[01-02,04-05,08,10,39,46-47,49-50]
+vcell         up   infinite          0/4/0/4  xanadu-[76-79]
+vcellpu       up   infinite          0/1/0/1  xanadu-32
+himem         up   infinite          1/1/1/3  xanadu-[03,06,40]
+himem2        up   infinite          1/0/0/1  xanadu-07
+xeon          up   infinite         9/1/0/10  xanadu-[01-02,04-05,08,39,46-47,49-50]
+amd           up   infinite          1/0/0/1  xanadu-10
+mcbstudent    up   infinite          0/1/0/1  xanadu-71
+gpu           up   infinite          6/2/1/9  xanadu-[01-08,84]
+special       up   infinite          0/2/0/2  xanadu-[78-79]
+crbm          up   infinite          2/0/0/2  xanadu-[49-50]
+```
 
 In the above the **general\*** is the default partition for the users. Where NODES(A/I/O/T) are a count of a particular configuration by node state in the form of  "Available / Idle / Other / Total ". Xanadu cluster is mainly divided into few partitions:
 
-**general partition** **himem partition** **mcbstudent partition** **pacbio partition**
-
-  **general partition**: will consist of  each nodes having 36 or 48 cpus in a given configuration, with 128/256 GB memory.
-
+**general partition**: nodes have 16-48 cores and 128-580 GB memory
+```
 $ sinfo -N -l -p general
-
 NODELIST   NODES PARTITION       STATE CPUS    S:C:T MEMORY TMP\_DISK WEIGHT AVAIL\_FE REASON              
+xanadu-01      1  general*       mixed   36   2:18:1 338508        0      1 cpu_xeon none
+xanadu-02      1  general*       mixed   36   2:18:1 322380        0      1 cpu_xeon none
+xanadu-04      1  general*       mixed   36   2:18:1 322380        0      1 cpu_xeon none
+xanadu-05      1  general*       mixed   36   2:18:1 386892        0      1 cpu_xeon none
+xanadu-08      1  general*       mixed   36   2:18:1 580427        0      1 cpu_xeon none
+xanadu-10      1  general*       mixed   48    8:6:1 386972        0      1 cpu_amd, none
+xanadu-39      1  general*   allocated   16    2:8:1 128825        0      1 cpu_amd, none
+xanadu-46      1  general*       mixed   40   2:10:2 257914        0      1 cpu_xeon none
+xanadu-47      1  general*   allocated   40   2:10:2 257738        0      1 cpu_xeon none
+xanadu-49      1  general*       mixed   20   2:10:1 257914        0      1 cpu_xeon none
+xanadu-50      1  general*   allocated   40   2:10:2 257914        0      1 cpu_xeon none
+```
 
-xanadu-01      1  general\*       mixed   36   2:18:1 257845        0      1   (null) none                
-
-xanadu-03      1  general\*       mixed   36   2:18:1 257845        0      1   (null) none                
-
-xanadu-04      1  general\*       mixed   36   2:18:1 257845        0      1   (null) none                
-
-xanadu-05      1  general\*    reserved   36   2:18:1 257845        0      1   (null) none                
-
-xanadu-10      1  general\*   allocated   36   2:18:1 128693        0      1   (null) none                
-
-xanadu-11      1  general\*       mixed   48    8:6:1 257949        0      1   (null) none                
-
-xanadu-12      1  general\*       mixed   48    8:6:1 257949        0      1   (null) none                
-
-xanadu-13      1  general\*   allocated   48    8:6:1 257949        0      1   (null) none                
-
-xanadu-14      1  general\*   allocated   48    8:6:1 257949        0      1   (null) none                
-
-xanadu-15      1  general\*       mixed   48    8:6:1 257949        0      1   (null) none                
-
-xanadu-16      1  general\*       mixed   48    8:6:1 257949        0      1   (null) none                
-
-xanadu-17      1  general\*       mixed   48    8:6:1 128925        0      1   (null) none                
-
-xanadu-18      1  general\*       mixed   48    8:6:1 128925        0      1   (null) none                
-
-xanadu-19      1  general\*       mixed   48    8:6:1 257949        0      1   (null) none                
-
-xanadu-20      1  general\*       mixed   48    8:6:1 257949        0      1   (null) none                
-
-xanadu-21      1  general\*       mixed   48    8:6:1 128925        0      1   (null) none                
-
-xanadu-22      1  general\*   allocated   48    8:6:1 128925        0      1   (null) none                
-
-xanadu-23      1  general\*   allocated   64    8:8:1 257933        0      1   (null) none                
-
-xanadu-24      1  general\*       mixed   64    8:8:1 257933        0      1   (null) none                
-
-xanadu-25      1  general\*   allocated   48    8:6:1 257949        0      1   (null) none                
-
-xanadu-26      1  general\*       mixed   48    8:6:1 128925        0      1   (null) none                
-
-xanadu-27      1  general\*       mixed   48    8:6:1 257949        0      1   (null) none                
-
-xanadu-28      1  general\*       mixed   48    8:6:1 257949        0      1   (null) none                
-
-xanadu-29      1  general\*       mixed   48    8:6:1 128922        0      1   (null) none                
-
-xanadu-30      1  general\*       mixed   48    8:6:1 128922        0      1   (null) none                
-
-xanadu-31      1  general\*       mixed   48    8:6:1 128922        0      1   (null) none                
-
-xanadu-33      1  general\*   allocated   64    8:8:1 257933        0      1   (null) none                
-
-xanadu-34      1  general\*   allocated   64    8:8:1 257933        0      1   (null) none                
-
-xanadu-35      1  general\*   allocated   64    8:8:1 257933        0      1   (null) none                
-
-xanadu-36      1  general\*       mixed   64    8:8:1 257933        0      1   (null) none                
-
-xanadu-39      1  general\*   allocated   16    2:8:1 128825        0      1   (null) none                
-
-xanadu-46      1  general\*       mixed   40   2:10:2 257914        0      1   (null) none                
-
-xanadu-47      1  general\*       mixed   40   2:10:2 257914        0      1   (null) none                
-
-xanadu-50      1  general\*       mixed   40   2:10:2 257914        0      1   (null) none
-
-**himem partiton**: will have 5 nodes  with each having 64 cores and 512 GB of memory
-
+**himem[2] partition(s)**: nodes have 36-64 cores and 515-1032 GB memory
+```
+$ sinfo -N -l -p himem,himem2
 NODELIST   NODES PARTITION       STATE CPUS    S:C:T MEMORY TMP\_DISK WEIGHT AVAIL\_FE REASON
-xanadu-30      1     **himem**       idle   64    4:8:1 515792    15620      1   (null) none
-xanadu-31      1     **himem**       idle   64    4:8:1 515792    15620      1   (null) none
-xanadu-32      1     **himem**       idle   64    4:8:1 515792    15620      1   (null) none
-xanadu-33      1     **himem**       idle   64    4:8:1 515792    15620      1   (null) none
-xanadu-29      1     **himem**      mixed   64    4:8:1 515792    15620      1   (null) none
+xanadu-03      1     himem        idle   36   2:18:1 773963        0      1 cpu_xeon none
+xanadu-06      1     himem       mixed   36   2:18:1 515701        0      1 cpu_xeon none                
+xanadu-07      1    himem2   allocated   36   2:18:1 103198        0      1 cpu_xeon none                
+xanadu-40      1     himem        idle   64    8:8:1 515789        0      1 cpu_amd, none   
+```
+The **general partition** can be further divided according to the processor type used in each node:
 
-**himem2 partiton:** Also now we have another high memory partition with 1TB memory which is called himem2:
-
-NODELIST   NODES PARTITION       STATE CPUS    S:C:T MEMORY TMP\_DISK WEIGHT AVAIL\_FE REASON              
-xanadu-07      1    himem2       mixed   36   2:18:1 103198        0      1   (null) none
-
-. The **general partition**, can be further divided according to the processor type used in each node:
-
-**xeon partition** (nodes consists of Xeon processors) **amd partition** (nodes consists of AMD processors) **gpu partition** (node consists of GPU processor: NVIDIA TESLA M10 )
-
-**xeon partition**: will have 11 nodes with each having 36 cores and 156 GB
-
+**xeon partition**: 10 nodes with 15-40 cores and 128-580 GB memory
+```
 $ sinfo -N -l -p xeon
+NODELIST   NODES PARTITION       STATE CPUS    S:C:T MEMORY TMP_DISK WEIGHT AVAIL_FE REASON
+xanadu-01      1      xeon       mixed   36   2:18:1 338508        0      1 cpu_xeon none
+xanadu-02      1      xeon       mixed   36   2:18:1 322380        0      1 cpu_xeon none
+xanadu-04      1      xeon       mixed   36   2:18:1 322380        0      1 cpu_xeon none
+xanadu-05      1      xeon        idle   36   2:18:1 386892        0      1 cpu_xeon none
+xanadu-08      1      xeon       mixed   36   2:18:1 580427        0      1 cpu_xeon none
+xanadu-39      1      xeon   allocated   16    2:8:1 128825        0      1 cpu_amd, none
+xanadu-46      1      xeon       mixed   40   2:10:2 257914        0      1 cpu_xeon none
+xanadu-47      1      xeon   allocated   40   2:10:2 257738        0      1 cpu_xeon none
+xanadu-49      1      xeon       mixed   20   2:10:1 257914        0      1 cpu_xeon none
+xanadu-50      1      xeon   allocated   40   2:10:2 257914        0      1 cpu_xeon none
+```
 
-NODELIST   NODES PARTITION       STATE CPUS    S:C:T MEMORY TMP\_DISK WEIGHT AVAIL\_FE REASON
-xanadu-01      1      xeon       mixed   36   2:18:1 257845        0      1   (null) none                
-xanadu-02      1      xeon       mixed   36   2:18:1 257845        0      1   (null) none                
-xanadu-03      1      xeon       mixed   36   2:18:1 257845        0      1   (null) none                
-xanadu-04      1      xeon      mixed@   36   2:18:1 257845        0      1   (null) none                
-xanadu-05      1      xeon    reserved   36   2:18:1 257845        0      1   (null) none                
-xanadu-06      1      xeon      mixed@   36   2:18:1 257845        0      1   (null) none                
-xanadu-07      1      xeon  allocated@   36   2:18:1 257845        0      1   (null) none                
-xanadu-08      1      xeon  allocated@   36   2:18:1 257845        0      1   (null) resize\_tmp          
-xanadu-09      1      xeon   allocated   36   2:18:1 257845        0      1   (null) none                
-xanadu-10      1      xeon       mixed   36   2:18:1 128693        0      1   (null) none                
-xanadu-39      1      xeon       mixed   16    2:8:1 128825        0      1   (null) none                
-xanadu-46      1      xeon      mixed@   40   2:10:2 257914        0      1   (null) none                
-xanadu-47      1      xeon        idle   40   2:10:2 257914        0      1   (null) none                
-xanadu-50      1      xeon      mixed@   40   2:10:2 257914        0      1   (null) none
-
-**amd partition**: will have 24 nodes with each having 48/64 cores and 156/256 GB of memory
-
+**amd partition**: one node with 48 cores and 386 GB memory
+```
 $ sinfo -N -l -p amd
-
-NODELIST   NODES PARTITION       STATE CPUS    S:C:T MEMORY TMP\_DISK WEIGHT AVAIL\_FE REASON
-xanadu-11      1       amd      mixed@   48    8:6:1 257949        0      1   (null) none                
-xanadu-12      1       amd        idle   48    8:6:1 257949        0      1   (null) none                
-xanadu-13      1       amd       mixed   48    8:6:1 257949        0      1   (null) none                
-xanadu-14      1       amd      reboot   48    8:6:1 257949        0      1   (null) none                
-xanadu-15      1       amd       mixed   48    8:6:1 257949        0      1   (null) none                
-xanadu-16      1       amd      mixed@   48    8:6:1 257949        0      1   (null) none                
-xanadu-17      1       amd      mixed@   48    8:6:1 128925        0      1   (null) none                
-xanadu-18      1       amd       mixed   48    8:6:1 128925        0      1   (null) none                
-xanadu-19      1       amd      mixed@   48    8:6:1 257949        0      1   (null) none                
-xanadu-20      1       amd      mixed@   48    8:6:1 257949        0      1   (null) none                
-xanadu-21      1       amd       mixed   48    8:6:1 128925        0      1   (null) none                
-xanadu-22      1       amd       mixed   48    8:6:1 128925        0      1   (null) none                
-xanadu-23      1       amd        idle   64    8:8:1 257933        0      1   (null) none                
-xanadu-24      1       amd       mixed   64    8:8:1 257933        0      1   (null) none                
-xanadu-25      1       amd        idle   48    8:6:1 257949        0      1   (null) none                
-xanadu-26      1       amd        idle   48    8:6:1 128925        0      1   (null) none                
-xanadu-27      1       amd        idle   48    8:6:1 128925        0      1   (null) none                
-xanadu-28      1       amd        idle   48    8:6:1 128925        0      1   (null) none                
-xanadu-29      1       amd        idle   48    8:6:1 128922        0      1   (null) none                
-xanadu-30      1       amd        idle   48    8:6:1 128922        0      1   (null) none                
-xanadu-31      1       amd        idle   48    8:6:1 128922        0      1   (null) none                
-xanadu-33      1       amd   allocated   64    8:8:1 257933        0      1   (null) none                
-xanadu-34      1       amd       mixed   64    8:8:1 257933        0      1   (null) none                
-xanadu-35      1       amd   allocated   64    8:8:1 257933        0      1   (null) none                
-xanadu-36      1       amd        idle   64    8:8:1 257933        0      1   (null) none                
-xanadu-45      1       amd        idle   24    4:6:1 258020        0      1   (null) none
-
-**gpu partition**: consists of 1 node which has 36 cpus and 256 GB of memory
-
+NODELIST   NODES PARTITION       STATE CPUS    S:C:T MEMORY TMP_DISK WEIGHT AVAIL_FE REASON              
+xanadu-10      1       amd       mixed   48    8:6:1 386972        0      1 cpu_amd, none
+```
+**gpu partition**: nine nodes with 36-48 cores; 322-1032 GB of memory; and A10, M10, or T4 GPUs
+```
 $ sinfo -N -l -p gpu
+NODELIST   NODES PARTITION       STATE CPUS    S:C:T MEMORY TMP_DISK WEIGHT AVAIL_FE REASON
+xanadu-01      1       gpu       mixed   36   2:18:1 338508        0      1 cpu_xeon none
+xanadu-02      1       gpu       mixed   36   2:18:1 322380        0      1 cpu_xeon none
+xanadu-03      1       gpu        idle   36   2:18:1 773963        0      1 cpu_xeon none
+xanadu-04      1       gpu       mixed   36   2:18:1 322380        0      1 cpu_xeon none
+xanadu-05      1       gpu        idle   36   2:18:1 386892        0      1 cpu_xeon none
+xanadu-06      1       gpu       mixed   36   2:18:1 515701        0      1 cpu_xeon none
+xanadu-07      1       gpu   allocated   36   2:18:1 103198        0      1 cpu_xeon none
+xanadu-08      1       gpu       mixed   36   2:18:1 580427        0      1 cpu_xeon none
+xanadu-84      1       gpu        idle   48   4:12:1 386972        0      1 cpu_amd, none
+```
+To access the gpu partition, users need to use the following directives for partition and qos:
 
-NODELIST   NODES PARTITION       STATE CPUS    S:C:T MEMORY TMP\_DISK WEIGHT AVAIL\_FE REASON
-xanadu-06      1       gpu       mixed   36   2:18:1 257845        0      1   (null) none
+`$ srun  --partition=gpu --qos=general --pty bash`
 
-To access the gpu partition the users need to use the following information for th partition and qos:
-
- --partition=gpu --qos=general
-
-  **mcbstudent partition**: consists of 2 nodes each having 256GB of RAM and 36 and 40 cpus. This node is restricted to courses and workshops held by UConn. Course instructors can request to reserve the nodes for their course in advance by requesting it through the online form available in our website \[[link to the form](https://bioinformatics.uconn.edu/contact-us/instructor-course-requests/)\].
-
+  **mcbstudent partition**: one node with 385 GB memory and 40 cores. This node is restricted to courses and workshops held by UConn. Course instructors can request to reserve the nodes for their course in advance by requesting it through the online form available in our website \[[link to the form](https://bioinformatics.uconn.edu/contact-us/instructor-course-requests/)\].
+```
 $ sinfo -N -l -p mcbstudent 
 NODELIST   NODES  PARTITION       STATE CPUS    S:C:T MEMORY TMP\_DISK WEIGHT AVAIL\_FE REASON
-xanadu-09      1 mcbstudent       mixed   36   2:18:1 257845        0      1   (null) none
-xanadu-47      1 mcbstudent       mixed   40   2:10:2 257914        0      1   (null) none
+xanadu-71      1 mcbstudent        idle   40   2:20:1 385593        0      1 cpu_xeon none
+```
+Students and course instructors with access to this partition must use the following arguments to use the mcbstudent node:
 
-Students and course instructors who have access to this partition, can use these nodes using the following information for the partition and for qos:
+`$ srun --partition=mcbstudent --qos=mcbstudent --pty bash`
 
- --partition=mcbstudent --qos=mcbstudent
-
-  **pacbio partition**: consists of 4 nodes having upto 36/48 cups and 128/256GB of RAM memory. These nodes are restricted to be used by Pacbio SMRT Analysis software. How to access the Pacbio SMRT Analysis portal can be found in our [pacbio tutorial](https://bioinformatics.uconn.edu/resources-and-events/tutorials-2/pacbio-v7/).
-
-sinfo -N -l -p pacbio
-NODELIST   NODES  PARTITION       STATE CPUS    S:C:T MEMORY TMP\_DISK WEIGHT AVAIL\_FE REASON
-xanadu-09      1    pacbio       mixed   36   2:18:1 257845        0      1   (null) none
-xanadu-17      1    pacbio       mixed   48    8:6:1 128925        0      1   (null) none
-xanadu-18      1    pacbio       mixed   48    8:6:1 128925        0      1   (null) none
-xanadu-48      1    pacbio       mixed   36   2:18:1 128693        0      1   (null) none
-
-  Summary of the nodes associated in the Xanadu cluster:   [![](https://bioinformatics.uconn.edu/wp-content/uploads/sites/15/2020/05/partition_summary_May_2020-1024x419.png)](https://bioinformatics.uconn.edu/wp-content/uploads/sites/15/2020/05/partition_summary_May_2020.png)  
+Summary of the nodes associated in the Xanadu cluster:   [![](https://bioinformatics.uconn.edu/wp-content/uploads/sites/15/2020/05/partition_summary_May_2020-1024x419.png)](https://bioinformatics.uconn.edu/wp-content/uploads/sites/15/2020/05/partition_summary_May_2020.png)  
 
 ### Working with Slurm
 
@@ -290,7 +195,7 @@ _(If you need an extension click_  **[here](https://bioinformatics.uconn.edu/co
 
 To check how much space you have used, can use the disk usage command :
 
-du -sh <path to the directory>
+`$ du -sh <path to the directory>`
 
 You can check the current lab space usage using this **[link](http://usage.cam.uchc.edu/)**
 
@@ -309,15 +214,15 @@ When you connect with the cluster using ssh, (to external-submit-node or interna
 
 The first point of contact for a user on the cluster is the head-node/submit-node. Any command that is given at the prompt is executed by the head-node/submit-node. This is not desirable as head-node/submit-node has a range of tasks to perform and its use for computational purpose will slow down its performance.  However, often it is convenient/desired to run some commands on command line rather than running them through a script.  This can be achieved by initiating an "Interactive session" by executing commands on compute-nodes. **How to Start a Interactive Session** Interactive sessions are allowed through internal and external submit nodes. There are no big differences between the internal and external submit nodes except that the external submit node can be reached without using the VPN (explained below). It is also not possible to ssh from the external submit node to other internal servers. Once logged in start an interactive session using `srun` command To start a bash interactive session:
 
-$ salloc --partition=general --qos=general
+`$ salloc --partition=general --qos=general`
 
 To reattach to a running interactive session:
 
-$ sattach <jobid.stepid>
+`$ sattach <jobid.stepid>`
 
 To start a bash interactive session with memory allocation:
 
-$ salloc --partition=general --qos=general --mem=200M
+`$ salloc --partition=general --qos=general --mem=200M`
 
 It is also important to know the free memory available before starting your interactive session using `sinfo -o "%n %e"`:
 
@@ -417,93 +322,91 @@ Please note that there is only one GPU node on Xanadu cluster (xanadu-06). Xanan
 #### How to submit a job
 
 To submit a script to the cluster can be done using the `sbatch` command  All scripts are submitted to the cluster with the following command:
+`$ sbatch myscript.sh`
 
-**$ sbatch myscript.sh**
-
-  In some special cases when you want to submit a job with out login to the cluster can be done using:
-
-ssh @xanadu-submit-ext.cam.uchc.edu sbatch myscript.sh
+In some special cases when you want to submit a job with out login to the cluster can be done using:
+`$ ssh @xanadu-submit-ext.cam.uchc.edu sbatch myscript.sh`
 
 Before submitting the above job you may need to include the following line to your ~/.bashrc file
-
- . /etc/profile.d/modules.sh
+`$ . /etc/profile.d/modules.sh`
 
 Then need to add the following line at the end of your ~/.bash\_profile file:
-
-source ~/.bashrc
+`$ source ~/.bashrc`
 
  
 
 #### Monitoring a submitted job
 
 To monitor all the jobs `squeue` can be used
-
+```
 $ squeue 
-             JOBID PARTITION     NAME     USER **ST**       TIME  NODES NODELIST(REASON)
-            246233   general  STO\_001    USER1 CG       4:48      1 xanadu-21
-            301089     himem ProtMasW    USER2 PD       0:00      1 (Priority)
-            301013       amd ProtMasN    USER2  R    5:43:21      1 xanadu-24
-            301677   general mv\_db.sh    USER3  R      14:48      1 xanadu-22
-            297400     himem  bfo\_111    USER4  R 1-07:16:26      4 xanadu-\[30-33\]
+             JOBID PARTITION     NAME     USER   ST       TIME  NODES NODELIST(REASON)
+            246233   general  STO_001    USER1   CG       4:48      1 xanadu-21
+            301089     himem ProtMasW    USER2   PD       0:00      1 (Priority)
+            301013       amd ProtMasN    USER2    R    5:43:21      1 xanadu-24
+            301677   general mv_db.sh    USER3    R      14:48      1 xanadu-22
+            297400     himem  bfo_111    USER4    R 1-07:16:26      4 xanadu-[30-33]
+```
 
 It will give information on the jobs on all partitions. One important aspect is the state of the job in the queue. Where;
-
+```
 R     - Running PD  - Pending CG  - Cancelled
+```
 
 To monitor a particular job `squeue` command can be used.  In this example, the jobID is 201185.  This number is provided at the time of job submission and can be used to reference the job while it is running and after it has completed.
-
+```
 $ squeue -j 201185 
+             JOBID PARTITION     NAME     USER     ST       TIME  NODES NODELIST(REASON)
+            201185   general myscript     usr1      R       0:29      1 xanadu-20
+```
 
-             JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
-            201185   general myscript    \[USER\_ID\] R       0:29      1 xanadu-20
-
-  To monitor jobs submitted by a user
-
+To monitor jobs submitted by a user
+```
 $ squeue -u UserID
 
             JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
             200642   general Trinity   UserID  R    3:51:29      1 xanadu-22
             200637   general Trinity   UserID  R    3:54:26      1 xanadu-21
             200633   general Trinity   UserID  R    3:55:51      1 xanadu-20
+```
 
 To monitor jobs in a particular partition:
-
+```
 $ squeue -p general
-
              JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
-            287283   general  bfo\_111    User1  R   15:54:58      2 xanadu-\[24-25\]
+            287283   general     bash    User1  R   15:54:58      2 xanadu-[24-25]
             203251   general   blastp    User2  R 3-02:22:39      1 xanadu-23
             203252   general   blastp    User3  R 3-02:22:39      1 xanadu-23
+```
 
-  Display information on a running/completed job `sacct` can be used
-
+Display information on a running/completed job `sacct` can be used
+```
 $ sacct
-
        JobID    JobName  Partition    Account  AllocCPUS      State ExitCode 
 ------------ ---------- ---------- ---------- ---------- ---------- -------- 
 288052             gmap    general pi-wegrzyn          1  COMPLETED      0:0 
 288052.batch      batch            pi-wegrzyn          1  COMPLETED      0:0 
 288775             gmap    general pi-wegrzyn          1    RUNNING      0:0
-
+```
  
-
+```
 $ sacct --format=jobid,jobname,account,partition,ntasks,alloccpus,elapsed,state,exitcode -j 288775
 
        JobID    JobName    Account  Partition   NTasks  AllocCPUS    Elapsed      State ExitCode 
 ------------ ---------- ---------- ---------- -------- ---------- ---------- ---------- -------- 
 288775             gmap pi-wegrzyn    general                   1   00:02:55    RUNNING      0:0
+```
 
-  How to check the time limit allocated for a specific job (Start, Elapsed, Timelimit);
-
+How to check the time limit allocated for a specific job (Start, Elapsed, Timelimit);
+```
 $ sacct --format=Start,Elapsed,Timelimit -j 592709
               Start    Elapsed  Timelimit 
 ------------------- ---------- ---------- 
 2018-10-09T11:45:32 15-22:04:19 21-00:00:+
-
+```
 To get more information about a specific job `scontrol` can be used
-
+```
 $ scontrol show jobid 900001
-
 JobId=900001 JobName=blast
    UserId=USER1(#####) GroupId=domain users(#####) MCS\_label=N/A
    Priority=5361 Nice=0 Account=pi QOS=general
@@ -529,10 +432,11 @@ JobId=900001 JobName=blast
    StdIn=/dev/null
    StdOut=blast.out
    Power=
+```
 
 If you want more information on the job, you can add the `-dd` option to the command as:
 
-$ scontrol show -dd jobid 900001
+`$ scontrol show -dd jobid 900001`
 
  
 
@@ -540,45 +444,46 @@ $ scontrol show -dd jobid 900001
 
 If you need to stop a job which you have submitted, you can use the command `scancel` with the JobID number:
 
-$ scancel  <jobID>
+`$ scancel  <jobID>`
 
 To terminate all your jobs:
 
-$ scancel -u <UserID>
+`$ scancel -u <UserID>`
 
 ### How to load software:
 
-loading software can be done using the module command. To check the available softwares in the cluster use `module avail` command, which will give the available modules/software packages in the cluster. Following is a small portion of the software files which will show up when you execute the command.
-
+Loading software can be done using the module command. To check the available softwares in the cluster use `module avail` command, which will give the available modules/software packages in the cluster. Following is a small portion of the software files which will show up when you execute the command.
+```
 $ module avail
-
----------- /isg/shared/modulefiles ----------
-bowtie2/2.0.0                   hisat2/2.1.0                    Platanus/1.2.4                  tophat/1.3.3
-bowtie2/2.0.6                   hmmer/3.1b2                     poretools/0.6.0                 tophat/1.4.0
-bowtie2/2.1.0                   HOGAN/2016-05-10                pplacer/1.1a19                  tophat/1.4.1
-bowtie2/2.2.6                   htseq/0.9.1                     PrAS/beta                       tophat/2.0.7
-bowtie2/2.2.9                   htslib/1.7                      prodigal/2.6.3                  tophat/2.0.8
-bowtie2/2.3.1                   hyphy/2.3.11                    prokka/1.11                     tophat/2.0.9
-bowtie2/2.3.3.1
-boost/1.53.0                    gperftools/2.5                  phrap/1.090518                  stringtie/1.3.3b
-boost/1.58.0                    graphmap/0.5.1                  phred/0.071220.c                structure/2.3.4
-boost/1.61.0                    gridss/1.5.1                    picard/1.122                    subread/1.6.0
-boost/1.65.1                    Gromacs/2016.1                  picard/2.0.1                    swig/3.0.10
-bowtie/0.11.3                   Gromacs/5.1.2                   picard/2.2.1                    taco/0.7.3
-bowtie/0.12.7                   gsl/2.1                         picard/2.9.2                    tbl2asn/24.9
-
+...
+...
+2.1.1                              expat/2.1.0                        MaSuRCA/3.5.0                      R/3.5.1-MS
+4Cin/1.0                           expat/2.2.0                        MaSuRCA/4.0.1                      R/3.5.2
+abyss/1.9.0                        express/1.2.2                      MaSuRCA/4.0.3                      R/3.6.0
+abyss/2.0.2                        express/1.4.1                      MaSuRCA/4.0.5                      R/3.6.1
+abyss/2.1.2                        express/1.5.1                      MaSuRCA/4.0.9                      R/3.6.3
+abyss/2.1.4                        falcon/0.2.0                       MaSuRCA/4.1.0                      R/4.0.3
+abyss/2.3.5                        falcon/2018.03.12-04.00            MaSuRCA/4.1.1                      R/4.1.2
+add_scores/v1                      fasta/36.3.8h                      matlab/R2011a                      R/4.2.0
+admixture/1.3.0                    FastME/2.1.5                       matlab/R2016a                      R/4.2.2
+...
+...
+```
 Then to load a module/software to your working environment or to your script use `module load` command followed by the module name: e.g.: if you want to load the picard/2.9.2 module, then use:
 
-module load picard/2.9.2
+`$ module load picard/2.9.2`
 
-  To check the modules which have been loaded to your environment, use `module list` command:
 
+To check the modules which have been loaded to your environment, use `module list` command:
+```
 $ module list picard/2.9.2
 Currently Loaded Modulefiles:
-  1) java-sdk/1.8.0\_92   2) picard/2.9.2
+  1) java-sdk/1.8.0_92   2) picard/2.9.2
 
-  To check the associated variables and the path of the module file use `module display` command:
+```
 
+To check the associated variables and the path of the module file use `module display` command:
+```
 $ module display picard/2.9.2
 -------------------------------------------------------------------
 /isg/shared/modulefiles/picard/2.9.2:
@@ -586,17 +491,17 @@ $ module display picard/2.9.2
 module-whatis	 adds picard-2.9.2 to your environment variables 
 prepend-path	 PATH /isg/shared/apps/picard/picard-tools-2.9.2 
 setenv		 PICARD /isg/shared/apps/picard/picard-tools-2.9.2/picard.jar 
-module		 load java-sdk/1.8.0\_92 
-system		 echo \`hostname\` \`whoami\` \`date +"%F %T"\` picard/2.9.2 >> /isg/shared/logs/modules/usage.log 
+module		 load java-sdk/1.8.0_92 
+system		 echo `hostname` `whoami` `date +"%F %T"` picard/2.9.2 >> /isg/shared/logs/modules/usage.log 
 -------------------------------------------------------------------
-
+```
 The Picard module will load the environmental variable called PICARD, where the program can be called upon instead of giving the full path to the executable file. Where you can call the program by:
 
-java -jar $PICARD <rest of the arguments>
+`java -jar $PICARD <arguments>`
 
   To unload a module use: `module unload` command:
 
-module unload picard/2.9.2
+`$ module unload picard/2.9.2`
 
 which will remove the Picard from your environment.
 
@@ -612,50 +517,50 @@ The Data transfer process for large files can have two distinct steps, (1) STEP 
 
 In order to transfer the data directory between clusters, it is a good practice to compress the directory and generate md5sum string for the compressed file before transferring. This string should match with md5sum value generated after transferring the file. This is to ensure complete and uncorrupted transfer of data. Steps are listed here, If you are running these command on xanadu, please avoid running them on submit node. Please start an interactive session as
 
-$ srun --pty bash
+`$ srun --pty bash`
 
 This will move you to one of the compute nodes. To check that you are on compute node simply execute
 
-$ hostname
+`$ hostname`
 
 The output should be one of the compute nodes starting with shangrila or xanadu, if the output is hpc-submit-ext or hpc-submit-int then the interactive session is not initiated. Try again and if the problem persists please get in touch at cbcsupport@uconn.edu (1) Compress the directory data : Directory with data to be compressed to compress execute the command.
 
-$ tar -cvzf data.tar.gz data
+`$ tar -cvzf data.tar.gz data`
 
 data.tar.gz : Output compressed file. (2) Create md5sum string
 
-$ md5sum data.tar.gz
+`$ md5sum data.tar.gz`
 
 #### STEP 2
 
 (3) Once the files are compressed, please use `transfer.cam.uchc.edu` VM to initiate a transfer. To log in on transfer VM and try
 
-ssh <user\_name>@transfer.cam.uchc.edu
+`ssh username@transfer.cam.uchc.edu`
 
 use your CAM account credentials. Please do not use Xanadu submit nodes for transferring files.
 
 #### Transfer file
 
-$ scp \[source\] \[destination\]
+`$ scp <source> <destination>`
 
 case1: When logged on BBC (or any other cluster) and transferring file to Xanadu
 
-$ scp path/to/data.tar.gz user\_name@transfer.cam.uchc.edu:<Path to Home Dir>
+`$ scp /path/to/data.tar.gz username@transfer.cam.uchc.edu:/path/to/home/directory/`
 
 case2: When logged on Xanadu and transferring file from BBC
 
-$ scp user\_name@bbcsrv3.biotech.uconn.edu:<path/to/data.tar.gz> <Path to Home Dir>
+`$ scp username@bbcsrv3.biotech.uconn.edu:/path/to/data.tar.gz /path/to/home/directory/`
 
 In both cases it will prompt your for password, this password is for the cluster in which you are not currently logged on. After transfer check the md5sum of the transferred file at the destination.
 
-$ md5sum data.tar.gz
+`$ md5sum data.tar.gz`
 
 The value or string should match the string generated in step 2. Decompress the file
 
-$ tar -xvzf data.tar.gz
+`$ tar -xvzf data.tar.gz`
 
 Once the transfer process is completed to exit from the interactive session simply execute
 
-$ exit
+`$ exit`
 
 More detailed information on file transfer methods can be found in our tutorial on [**Data Transfer**](https://bioinformatics.uconn.edu/resources-and-events/tutorials-2/data-transfer-2/) .
