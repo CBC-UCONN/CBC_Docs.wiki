@@ -240,14 +240,14 @@ xanadu-29 326694
 
 Free memory is indicated in MB. Once you logged into the interactive session, to check the memory in the interactive session can use the `sstat <jobid>.batch` command.  The jobid number has to be appended by suffix `.batch`:
 
-sstat 471448.batch
+`$ sstat 471448.batch`
 
  
 
 #### 2\. Using a submission script
 
 #### Sample script for standard job submission.
-
+```
 #!/bin/bash
 #SBATCH --job-name=myscript
 #SBATCH -N 1
@@ -265,6 +265,7 @@ echo \`hostname\`
 echo "Hello World"
 module load fastqc/0.11.5
 fastqc /home/CAM/$USER/raw\_data/file.fastq
+```
 
 A general script will consist of 3 main parts:
 
@@ -274,48 +275,42 @@ A general script will consist of 3 main parts:
 
 The #SBATCH lines indicate the set of parameters for the SLURM scheduler.
 
-#SBATCH --job-name=myscript Is the name of your script
+`#SBATCH --job-name=myscript` Is the name of your script
 
-#SBATCH -n 1 --ntasks Number of Task to run. The default is one task per node.
+`#SBATCH -n 1 --ntasks` Number of Task to run. The default is one task per node.
 
-#SBATCH -N 1 --nodes This line requests that the task (-n) and cores requested (-c) are all on same node. Only change this to >1 if you know your code uses a message passing protocol like MPI. SLURM makes no assumptions on this parameter -- if you request more than one core (-n > 1) and your forget this parameter, your job may be scheduled across nodes; and unless your job is MPI (multinode) aware, your job will run slowly, as it is oversubscribed on the master node and wasting resources on the other(s).
+`#SBATCH -N 1 --nodes` This line requests that the task (-n) and cores requested (-c) are all on same node. Only change this to >1 if you know your code uses a message passing protocol like MPI. SLURM makes no assumptions on this parameter -- if you request more than one core (-n > 1) and your forget this parameter, your job may be scheduled across nodes; and unless your job is MPI (multinode) aware, your job will run slowly, as it is oversubscribed on the master node and wasting resources on the other(s).
 
-#SBATCH -c 1 --cpus-per-task number of cpus requested per task.
+`#SBATCH -c 1` (or --cpus-per-task) The number of cpus requested per task.
 
-#SBATCH --partition=general This line specifies the SLURM partition (in this instance it will be the general partition) under which the script will be run
+`#SBATCH --partition=general` This line specifies the SLURM partition (in this instance it will be the general partition) under which the script will be run
 
-#SBATCH --mail-type=END Mailing options to indicate the state of the job. In this instance it will send a notification at the end
+`#SBATCH --mail-type=END` Mailing options to indicate the state of the job. In this instance it will send a notification at the end
 
-#SBATCH --mem=5G 5Gb of memory requested (required)
+`#SBATCH --mem=5G` 5GB of memory requested (required)
 
-#SBATCH --mail-user=first.last@uconn.edu Email which the notification should be sent to
+`#SBATCH --mail-user=first.last@uconn.edu` Email which the notification should be sent to
 
-#SBATCH -o myscript\_%j.out Specifies the file to which the standard output will be appended, %j will add JOBID number to file name.
+`#SBATCH -o myscript\_%j.out` Specifies the file to which the standard output will be appended, %j will add JOBID number to file name.
 
-#SBATCH -e myscript\_%j.err Specifies the file to which standard error will be appended, %j will add JOBID number to file name.
+`#SBATCH -e myscript\_%j.err` Specifies the file to which standard error will be appended, %j will add JOBID number to file name.
 
 echo \`hostname\`  Gets the name of the node the job is running. We strongly recommend to put this line in every script that you are running. So it will help the HPC team to determine and troubleshoot any problems when an error is encountered.
 
-module load fastqc/0.11.5  Load the software `fastqc` of version `0.11.5`. Use `module load` to load required software package with appropriate version.
+`$ module load fastqc/0.11.5`  Load the software `fastqc` of version `0.11.5`. Use `module load` to load required software package with appropriate version.
 
-fastqc /home/CAM/$USER/raw\_data/file.fastq  Runs `fatstqc` on `file.fastq`file located at /home/CAM/$USER/raw\_data/ 
+`$ fastqc /home/CAM/$USER/raw_data/file.fastq`  Runs `fatstqc` on `file.fastq`file located at `/home/CAM/$USER/raw_data/ `
 
 *   Always specify the absolute path to the input files. This will avoid errors and job failures in case the script is moved around.
 
-**How to specify the partition  and qos in a submission script:** To submit a job to a particular partition \--partition and \--qos must be specified in the script. To use the general partition:
-
-\--partition=general
---qos=general
+**How to specify the partition  and qos in a submission script:** To submit a job to a particular partition, --partition and --qos must be specified in the script. To use the general partition:
+`--partition=general --qos=general`
 
 To use the himem partition:
+`--partition=himem --qos=himem`
 
-\--partition=himem
---qos=himem
-
-_If you are interested in using a GPU node please set the partition and qos as below:_
-
-\--partition=gpu
---qos=general
+If you are interested in using a GPU node please set the partition and qos as below:
+`--partition=gpu --qos=general`
 
 Please note that there is only one GPU node on Xanadu cluster (xanadu-06). Xanandu-06 is also part of general partition so sometimes it may take a while to get on it if it is heavily used.  
 
@@ -332,8 +327,6 @@ Before submitting the above job you may need to include the following line to yo
 
 Then need to add the following line at the end of your ~/.bash\_profile file:
 `$ source ~/.bashrc`
-
- 
 
 #### Monitoring a submitted job
 
@@ -404,6 +397,7 @@ $ sacct --format=Start,Elapsed,Timelimit -j 592709
 ------------------- ---------- ---------- 
 2018-10-09T11:45:32 15-22:04:19 21-00:00:+
 ```
+
 To get more information about a specific job `scontrol` can be used
 ```
 $ scontrol show jobid 900001
@@ -435,10 +429,7 @@ JobId=900001 JobName=blast
 ```
 
 If you want more information on the job, you can add the `-dd` option to the command as:
-
 `$ scontrol show -dd jobid 900001`
-
- 
 
 #### How to cancel a job after submission:
 
@@ -469,10 +460,9 @@ admixture/1.3.0                    FastME/2.1.5                       matlab/R20
 ...
 ...
 ```
+
 Then to load a module/software to your working environment or to your script use `module load` command followed by the module name: e.g.: if you want to load the picard/2.9.2 module, then use:
-
 `$ module load picard/2.9.2`
-
 
 To check the modules which have been loaded to your environment, use `module list` command:
 ```
@@ -496,18 +486,25 @@ system		 echo `hostname` `whoami` `date +"%F %T"` picard/2.9.2 >> /isg/shared/lo
 -------------------------------------------------------------------
 ```
 The Picard module will load the environmental variable called PICARD, where the program can be called upon instead of giving the full path to the executable file. Where you can call the program by:
-
 `java -jar $PICARD <arguments>`
 
-  To unload a module use: `module unload` command:
-
+To unload a module use the `module unload` command:
 `$ module unload picard/2.9.2`
 
 which will remove the Picard from your environment.
 
 ### File System Information:
 
-**/home/CAM/username  OR /home/FCAM/username::** This is your home directory.  This is the default location when you login to the system.  You can run any analysis from this directory and you have ~2TB of space available here. **/labs/pi-name :\*\*** This is a collaborative resource created on request to share data with other members of your lab.  Please contact the CBC to request a folder for your lab. **/projects/project name :\*\*** This is a collaborative resource created on request to share data with other project members.  Please contact the CBC to request a folder for your lab. **/linuxshare/users/username:\*\*** This directory exists to archive data longterm (compressed and tarred).  This space is available upon request.  It is equivalent to /archive on BBC in that in should not be used as a location for running analysis. **/linuxshare/projects/project name:\*\*#** This directory exists to archive data longterm for specific projects (compressed and tarred). This space is available upon request.  It is equivalent to /archive on BBC in that in should not be used as a location for running analysis. **/UCHC/GlobusXfer :** This directory is the destination on Xanadu for endpoint "UConn Health HPC" for transferring data/files using Globus.  Once transferred please move the files to your desired location and delete it from GlobusXfer directory. **/local/tmp**: This directory can be used for temporary storage of your data while the calculations are running. Once the calculations are done, the data needs to be moved out from this space. It has around 600GB space. **/scratch**: NFS mounted filesystem, This directory can be used for temporary storage of your data while the calculations are running. Once the calculations are done, the data needs to be moved out from this space. It has around 84T space. **/isg/shared/databases** :  Includes aligner index (gmap, HiSAT2, Bowtie2 etc of commonly used species/genomes), blast, diamond, kraken, pfam, swiss-prot, BUSCO etc. NOTE: # /linuxshare directories are archival as reads and writes will be slower than other repositories \*\* Please place a request for these directories via the [contact-us](http://bioinformatics.uconn.edu/contact-us/) form by selecting the "Bioinformatics and Technical support" option.  Once created users by the Xanadu administrators, users can populate them as they wish.
+**/home/CAM/username  OR /home/FCAM/username::** This is your home directory.  This is the default location when you login to the system.  You can run any analysis from this directory and you have ~2TB of space available here.
+**/labs/pi-name :\*\*** This is a collaborative resource created on request to share data with other members of your lab. Please contact the CBC to request a folder for your lab.
+**/projects/project name :\*\*** This is a collaborative resource created on request to share data with other project members.  Please contact the CBC to request a folder for your lab.
+**/linuxshare/users/username:\*\*** This directory exists to archive data longterm (compressed and tarred). This space is available upon request.  It is equivalent to /archive on BBC in that in should not be used as a location for running analysis.
+**/linuxshare/projects/project name:\*\*#** This directory exists to archive data longterm for specific projects (compressed and tarred). This space is available upon request.  It is equivalent to /archive on BBC in that in should not be used as a location for running analysis.
+**/UCHC/GlobusXfer :** This directory is the destination on Xanadu for endpoint "UConn Health HPC" for transferring data/files using Globus.  Once transferred please move the files to your desired location and delete it from GlobusXfer directory. **/local/tmp**: This directory can be used for temporary storage of your data while the calculations are running. Once the calculations are done, the data needs to be moved out from this space. It has around 600GB space.
+**/scratch**: NFS mounted filesystem, This directory can be used for temporary storage of your data while the calculations are running. Once the calculations are done, the data needs to be moved out from this space. It has around 84T space.
+**/isg/shared/databases** : Includes aligner index (gmap, HiSAT2, Bowtie2 etc of commonly used species/genomes), blast, diamond, kraken, pfam, swiss-prot, BUSCO etc.
+
+NOTE: # /linuxshare directories are archival as reads and writes will be slower than other repositories \*\* Please place a request for these directories via the [contact-us](http://bioinformatics.uconn.edu/contact-us/) form by selecting the "Bioinformatics and Technical support" option.  Once created users by the Xanadu administrators, users can populate them as they wish.
 
 ### Transferring Data Between Clusters:
 
@@ -516,51 +513,41 @@ The Data transfer process for large files can have two distinct steps, (1) STEP 
 #### STEP 1
 
 In order to transfer the data directory between clusters, it is a good practice to compress the directory and generate md5sum string for the compressed file before transferring. This string should match with md5sum value generated after transferring the file. This is to ensure complete and uncorrupted transfer of data. Steps are listed here, If you are running these command on xanadu, please avoid running them on submit node. Please start an interactive session as
-
 `$ srun --pty bash`
 
 This will move you to one of the compute nodes. To check that you are on compute node simply execute
-
 `$ hostname`
 
 The output should be one of the compute nodes starting with shangrila or xanadu, if the output is hpc-submit-ext or hpc-submit-int then the interactive session is not initiated. Try again and if the problem persists please get in touch at cbcsupport@uconn.edu (1) Compress the directory data : Directory with data to be compressed to compress execute the command.
-
 `$ tar -cvzf data.tar.gz data`
 
 data.tar.gz : Output compressed file. (2) Create md5sum string
-
 `$ md5sum data.tar.gz`
 
 #### STEP 2
 
 (3) Once the files are compressed, please use `transfer.cam.uchc.edu` VM to initiate a transfer. To log in on transfer VM and try
-
 `ssh username@transfer.cam.uchc.edu`
 
-use your CAM account credentials. Please do not use Xanadu submit nodes for transferring files.
+using your CAM account credentials. Please do not use Xanadu submit nodes for transferring files.
 
 #### Transfer file
 
 `$ scp <source> <destination>`
 
-case1: When logged on BBC (or any other cluster) and transferring file to Xanadu
-
+Scenario 1: When logged on BBC (or any other cluster) and transferring file to Xanadu
 `$ scp /path/to/data.tar.gz username@transfer.cam.uchc.edu:/path/to/home/directory/`
 
-case2: When logged on Xanadu and transferring file from BBC
-
+Scenario 2: When logged on Xanadu and transferring file from BBC
 `$ scp username@bbcsrv3.biotech.uconn.edu:/path/to/data.tar.gz /path/to/home/directory/`
 
 In both cases it will prompt your for password, this password is for the cluster in which you are not currently logged on. After transfer check the md5sum of the transferred file at the destination.
-
 `$ md5sum data.tar.gz`
 
 The value or string should match the string generated in step 2. Decompress the file
-
 `$ tar -xvzf data.tar.gz`
 
 Once the transfer process is completed to exit from the interactive session simply execute
-
 `$ exit`
 
 More detailed information on file transfer methods can be found in our tutorial on [**Data Transfer**](https://bioinformatics.uconn.edu/resources-and-events/tutorials-2/data-transfer-2/) .
