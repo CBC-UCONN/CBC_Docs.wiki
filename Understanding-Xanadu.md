@@ -100,7 +100,7 @@ In the above the **general\*** is the default partition for the users. Where NOD
 **general partition**: nodes have 16-48 cores and 128-580 GB memory
 ```
 $ sinfo -N -l -p general
-NODELIST   NODES PARTITION       STATE CPUS    S:C:T MEMORY TMP\_DISK WEIGHT AVAIL\_FE REASON              
+NODELIST   NODES PARTITION       STATE CPUS    S:C:T MEMORY TMP_DISK WEIGHT AVAIL_FE REASON              
 xanadu-01      1  general*       mixed   36   2:18:1 338508        0      1 cpu_xeon none
 xanadu-02      1  general*       mixed   36   2:18:1 322380        0      1 cpu_xeon none
 xanadu-04      1  general*       mixed   36   2:18:1 322380        0      1 cpu_xeon none
@@ -117,7 +117,7 @@ xanadu-50      1  general*   allocated   40   2:10:2 257914        0      1 cpu_
 **himem[2] partition(s)**: nodes have 36-64 cores and 515-1032 GB memory
 ```
 $ sinfo -N -l -p himem,himem2
-NODELIST   NODES PARTITION       STATE CPUS    S:C:T MEMORY TMP\_DISK WEIGHT AVAIL\_FE REASON
+NODELIST   NODES PARTITION       STATE CPUS    S:C:T MEMORY TMP_DISK WEIGHT AVAIL_FE REASON
 xanadu-03      1     himem        idle   36   2:18:1 773963        0      1 cpu_xeon none
 xanadu-06      1     himem       mixed   36   2:18:1 515701        0      1 cpu_xeon none                
 xanadu-07      1    himem2   allocated   36   2:18:1 103198        0      1 cpu_xeon none                
@@ -168,7 +168,7 @@ To access the gpu partition, users need to use the following directives for part
   **mcbstudent partition**: one node with 385 GB memory and 40 cores. This node is restricted to courses and workshops held by UConn. Course instructors can request to reserve the nodes for their course in advance by requesting it through the online form available in our website \[[link to the form](https://bioinformatics.uconn.edu/contact-us/instructor-course-requests/)\].
 ```
 $ sinfo -N -l -p mcbstudent 
-NODELIST   NODES  PARTITION       STATE CPUS    S:C:T MEMORY TMP\_DISK WEIGHT AVAIL\_FE REASON
+NODELIST   NODES  PARTITION       STATE CPUS    S:C:T MEMORY TMP_DISK WEIGHT AVAIL_FE REASON
 xanadu-71      1 mcbstudent        idle   40   2:20:1 385593        0      1 cpu_xeon none
 ```
 Students and course instructors with access to this partition must use the following arguments to use the mcbstudent node:
@@ -225,17 +225,14 @@ To start a bash interactive session with memory allocation:
 
 It is also important to know the free memory available before starting your interactive session using `sinfo -o "%n %e"`:
 
+```
 sinfo -o "%n %e"
-HOSTNAMES FREE\_MEM
-xanadu-24 18642
-shangrila01 21817
-shangrila04 70193
-shangrila06 55369
-shangrila08 25836
-...
-...
+HOSTNAMES FREE_MEM
 xanadu-33 326092
 xanadu-29 326694
+...
+...
+```
 
 Free memory is indicated in MB. Once you logged into the interactive session, to check the memory in the interactive session can use the `sstat <jobid>.batch` command.  The jobid number has to be appended by suffix `.batch`:
 
@@ -257,13 +254,13 @@ Free memory is indicated in MB. Once you logged into the interactive session, to
 #SBATCH --mail-type=END
 #SBATCH --mem=5G
 #SBATCH --mail-user=first.last@uconn.edu
-#SBATCH -o myscript\_%j.out
-#SBATCH -e myscript\_%j.err
+#SBATCH -o myscript_%j.out
+#SBATCH -e myscript_%j.err
 
-echo \`hostname\`
+echo `hostname`
 echo "Hello World"
 module load fastqc/0.11.5
-fastqc /home/CAM/$USER/raw\_data/file.fastq
+fastqc /home/CAM/$USER/raw_data/file.fastq
 ```
 
 A general script will consist of 3 main parts:
@@ -290,9 +287,9 @@ The #SBATCH lines indicate the set of parameters for the SLURM scheduler.
 
 `#SBATCH --mail-user=first.last@uconn.edu` Email which the notification should be sent to
 
-`#SBATCH -o myscript\_%j.out` Specifies the file to which the standard output will be appended, %j will add JOBID number to file name.
+`#SBATCH -o myscript_%j.out` Specifies the file to which the standard output will be appended, %j will add JOBID number to file name.
 
-`#SBATCH -e myscript\_%j.err` Specifies the file to which standard error will be appended, %j will add JOBID number to file name.
+`#SBATCH -e myscript_%j.err` Specifies the file to which standard error will be appended, %j will add JOBID number to file name.
 
 echo \`hostname\`  Gets the name of the node the job is running. We strongly recommend to put this line in every script that you are running. So it will help the HPC team to determine and troubleshoot any problems when an error is encountered.
 
@@ -401,7 +398,7 @@ To get more information about a specific job `scontrol` can be used
 ```
 $ scontrol show jobid 900001
 JobId=900001 JobName=blast
-   UserId=USER1(#####) GroupId=domain users(#####) MCS\_label=N/A
+   UserId=USER1(#####) GroupId=domain users(#####) MCS_label=N/A
    Priority=5361 Nice=0 Account=pi QOS=general
    JobState=RUNNING Reason=None Dependency=(null)
    Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
