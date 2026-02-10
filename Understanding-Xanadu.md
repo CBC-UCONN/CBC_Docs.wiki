@@ -502,7 +502,7 @@ which will remove the Picard from your environment.
 **/linuxshare/projects/project name:\*\*#** This directory exists to archive data longterm for specific projects (compressed and tarred). This space is available upon request.  It is equivalent to /archive on BBC in that in should not be used as a location for running analysis.\
 **/UCHC/GlobusXfer :** This directory is the destination on Xanadu for endpoint "UConn Health HPC" for transferring data/files using Globus.  Once transferred please move the files to your desired location and delete it from GlobusXfer directory. **/local/tmp**: This directory can be used for temporary storage of your data while the calculations are running. Once the calculations are done, the data needs to be moved out from this space. It has around 600GB space.\
 **/scratch**: NFS mounted filesystem, This directory can be used for temporary storage of your data while the calculations are running. Once the calculations are done, the data needs to be moved out from this space. It has around 84T space.\
-**/isg/shared/databases** : Includes aligner index (gmap, HiSAT2, Bowtie2 etc of commonly used species/genomes), blast, diamond, kraken, pfam, swiss-prot, BUSCO etc.\
+**/isg/shared/databases** : Includes aligner index (gmap, HiSAT2, Bowtie2 etc of commonly used species/genomes), blast, diamond, kraken, pfam, swiss-prot, BUSCO etc.
 
 NOTE: # /linuxshare directories are archival as reads and writes will be slower than other repositories \*\* Please place a request for these directories via the [contact-us](http://bioinformatics.uconn.edu/contact-us/) form by selecting the "Bioinformatics and Technical support" option.  Once created users by the Xanadu administrators, users can populate them as they wish.
 
