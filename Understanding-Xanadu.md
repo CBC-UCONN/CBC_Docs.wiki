@@ -495,14 +495,14 @@ which will remove the Picard from your environment.
 
 ### File System Information:
 
-**/home/CAM/username  OR /home/FCAM/username::** This is your home directory.  This is the default location when you login to the system.  You can run any analysis from this directory and you have ~2TB of space available here.
-**/labs/pi-name :\*\*** This is a collaborative resource created on request to share data with other members of your lab. Please contact the CBC to request a folder for your lab.
-**/projects/project name :\*\*** This is a collaborative resource created on request to share data with other project members.  Please contact the CBC to request a folder for your lab.
-**/linuxshare/users/username:\*\*** This directory exists to archive data longterm (compressed and tarred). This space is available upon request.  It is equivalent to /archive on BBC in that in should not be used as a location for running analysis.
-**/linuxshare/projects/project name:\*\*#** This directory exists to archive data longterm for specific projects (compressed and tarred). This space is available upon request.  It is equivalent to /archive on BBC in that in should not be used as a location for running analysis.
-**/UCHC/GlobusXfer :** This directory is the destination on Xanadu for endpoint "UConn Health HPC" for transferring data/files using Globus.  Once transferred please move the files to your desired location and delete it from GlobusXfer directory. **/local/tmp**: This directory can be used for temporary storage of your data while the calculations are running. Once the calculations are done, the data needs to be moved out from this space. It has around 600GB space.
-**/scratch**: NFS mounted filesystem, This directory can be used for temporary storage of your data while the calculations are running. Once the calculations are done, the data needs to be moved out from this space. It has around 84T space.
-**/isg/shared/databases** : Includes aligner index (gmap, HiSAT2, Bowtie2 etc of commonly used species/genomes), blast, diamond, kraken, pfam, swiss-prot, BUSCO etc.
+**/home/CAM/username  OR /home/FCAM/username::** This is your home directory.  This is the default location when you login to the system.  You can run any analysis from this directory and you have ~2TB of space available here.\
+**/labs/pi-name :\*\*** This is a collaborative resource created on request to share data with other members of your lab. Please contact the CBC to request a folder for your lab.\
+**/projects/project name :\*\*** This is a collaborative resource created on request to share data with other project members.  Please contact the CBC to request a folder for your lab.\
+**/linuxshare/users/username:\*\*** This directory exists to archive data longterm (compressed and tarred). This space is available upon request.  It is equivalent to /archive on BBC in that in should not be used as a location for running analysis.\
+**/linuxshare/projects/project name:\*\*#** This directory exists to archive data longterm for specific projects (compressed and tarred). This space is available upon request.  It is equivalent to /archive on BBC in that in should not be used as a location for running analysis.\
+**/UCHC/GlobusXfer :** This directory is the destination on Xanadu for endpoint "UConn Health HPC" for transferring data/files using Globus.  Once transferred please move the files to your desired location and delete it from GlobusXfer directory. **/local/tmp**: This directory can be used for temporary storage of your data while the calculations are running. Once the calculations are done, the data needs to be moved out from this space. It has around 600GB space.\
+**/scratch**: NFS mounted filesystem, This directory can be used for temporary storage of your data while the calculations are running. Once the calculations are done, the data needs to be moved out from this space. It has around 84T space.\
+**/isg/shared/databases** : Includes aligner index (gmap, HiSAT2, Bowtie2 etc of commonly used species/genomes), blast, diamond, kraken, pfam, swiss-prot, BUSCO etc.\
 
 NOTE: # /linuxshare directories are archival as reads and writes will be slower than other repositories \*\* Please place a request for these directories via the [contact-us](http://bioinformatics.uconn.edu/contact-us/) form by selecting the "Bioinformatics and Technical support" option.  Once created users by the Xanadu administrators, users can populate them as they wish.
 
