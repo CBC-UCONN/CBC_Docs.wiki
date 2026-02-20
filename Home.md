@@ -15,36 +15,34 @@ This site serves to organize some of the documentation we create for users of th
 
 ### General HPC/Slurm guidance for UCHC clusters
 
-- [ Requesting resource allocations in SLURM ](https://github.com/CBC-UCONN/CBC_Docs/wiki/Requesting-resource-allocations-in-SLURM)
-- [ Using job arrays in SLURM ](https://github.com/CBC-UCONN/CBC_Docs/wiki/Job-arrays-on-Xanadu)
+- [ Resource allocations in SLURM ](https://cbc-uconn.github.io/hpc-docs/running.html)
+- [ Using job arrays in SLURM ](https://cbc-uconn.github.io/hpc-docs/running.html#job-arrays)
 - [ Monitoring cluster usage ](https://github.com/CBC-UCONN/CBC_Docs/wiki/Monitoring-cluster-usage)
 - [ Random HPC and Bioinformatics Tips ](https://github.com/CBC-UCONN/CBC_Docs/wiki/Random-Tips)
 
 ## Software
-- [ The module system ]
-- [ Software containers ]
-- [ Compiling your own software ]
+- [ Software modules ] https://cbc-uconn.github.io/hpc-docs/software.html#environment-modules
 
 ### Connecting development environments to Xanadu
 
 - [Visual Studio Code](https://github.com/CBC-UCONN/CBC_Docs/wiki/VS-Code-on-Xanadu)
 - [RStudio](https://github.com/CBC-UCONN/FAQ/wiki/How-to-run-R-studio-off-the-Xanadu-cluster%3F)
-- [Jupyter notebooks](https://github.com/CBC-UCONN/FAQ/wiki/How-to-Run-Jupyter-notebook-off-Xanadu-cluster%3F)
+- [Jupyter notebooks](https://cbc-uconn.github.io/hpc-docs/software.html#jupyter)
 
 ## Data Management and Transfer:
 
-- [ Data Storage and Guidelines ](https://github.com/CBC-UCONN/CBC_Docs/wiki/Data-Storage-on-Xanadu)
-- [ Transfer Files ](https://github.com/CBC-UCONN/CBC_Docs/wiki/File-Transfer)
+- [ Data Storage and Guidelines ](https://cbc-uconn.github.io/hpc-docs/storage.html)
+- [ Transfer Files ](https://cbc-uconn.github.io/hpc-docs/transfer.html)
 - [ Data Download from Basespace ](https://github.com/CBC-UCONN/CBC_Docs/wiki/Basespace-Data-Download)
 
 ## Databases
 
-- [ Databases ]
+- [ Databases ](https://cbc-uconn.github.io/hpc-docs/databases.html)
 
 ## Commercial Software:
 
-- [ Geneious ](https://github.com/CBC-UCONN/CBC_Docs/wiki/Geneious)
-- [ IPA ](https://github.com/CBC-UCONN/CBC_Docs/wiki/IPA)
+- [ Geneious ](https://cbc-uconn.github.io/hpc-docs/software.html#geneious)
+- [ IPA ](https://cbc-uconn.github.io/hpc-docs/software.html#ipa)
 
 ## CBC Data analysis tutorials
 
