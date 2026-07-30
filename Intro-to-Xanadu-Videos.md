@@ -1,3 +1,9 @@
+## IMPORTANT NOTICE
+
+The information in this wiki pertains to the now-defunct Xanadu cluster. Please visit our [new documentation](https://cbc-uconn.github.io/hpc-docs/index.html) for up-to-date guidance on accessing UCHC HPC resources.
+
+### LEGACY DOCUMENTATION
+
 # Video Introduction to the Xanadu Cluster
 
 This document is intended for newcomers (and those looking for a refresh) to the Xanadu computer cluster. It will guide you through a series of videos introducing basic higher performance computing concepts, the Xanadu cluster, the linux operating system and SLURM, the job scheduler used on Xanadu. It does not assume any prior knowledge of high performance computing, linux, or SLURM. 
