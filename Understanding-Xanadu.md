@@ -1,3 +1,9 @@
+### NOTICE
+
+The information in this wiki pertains to the now-defunct Xanadu cluster. Please visit our [new documentation](https://cbc-uconn.github.io/hpc-docs/index.html) for up-to-date guidance on accessing UCHC HPC resources.
+
+### LEGACY DOCUMENTATION
+
 1.  [What is a cluster](#Xanadu_1)
 2.  [How to obtain an account](#Xanadu_2)
 3.  [How to reset a password](#Xanadu_3)
