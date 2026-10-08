@@ -1,4 +1,4 @@
-## IMPORTANT NOTICE
+# IMPORTANT NOTICE
 
 The information in this wiki pertains to the now-defunct Xanadu cluster. Please visit our [new documentation](https://cbc-uconn.github.io/hpc-docs/index.html) for up-to-date guidance on accessing UCHC HPC resources.
 
